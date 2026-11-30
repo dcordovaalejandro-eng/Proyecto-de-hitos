@@ -13,7 +13,7 @@ use Illuminate\Database\Eloquent\Relations\HasMany;
  * Consulta veterinaria de una mascota (RF-07). Es la base del historial clínico:
  * de ella dependen los tratamientos y las recetas.
  */
-#[Fillable(['mascota_id', 'veterinario_id', 'fecha', 'motivo', 'peso', 'diagnostico', 'observaciones'])]
+#[Fillable(['mascota_id', 'veterinario_id', 'cita_id', 'fecha', 'motivo', 'peso', 'diagnostico', 'observaciones'])]
 class Consulta extends Model
 {
     /** @use HasFactory<ConsultaFactory> */
@@ -37,6 +37,12 @@ class Consulta extends Model
     public function veterinario(): BelongsTo
     {
         return $this->belongsTo(User::class, 'veterinario_id');
+    }
+
+    /** Cita de la que viene la consulta, si la hubo (RF-16). */
+    public function cita(): BelongsTo
+    {
+        return $this->belongsTo(Cita::class);
     }
 
     /** Tratamientos administrados, del más antiguo al más reciente. */

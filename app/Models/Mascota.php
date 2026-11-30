@@ -53,6 +53,12 @@ class Mascota extends Model
         return $this->hasMany(Consulta::class)->orderByDesc('fecha');
     }
 
+    /** Citas de la mascota. */
+    public function citas(): HasMany
+    {
+        return $this->hasMany(Cita::class);
+    }
+
     /** Nombre legible de la especie, por ejemplo "Perro". */
     public function nombreEspecie(): string
     {

@@ -65,7 +65,7 @@ return [
     |
     */
 
-    'timezone' => 'UTC',
+    'timezone' => 'America/Lima', // hora de Perú: la agenda depende de la hora local
 
     /*
     |--------------------------------------------------------------------------
