@@ -20,8 +20,7 @@ class RecetaRequest extends FormRequest
     {
         $filas = collect($this->input('medicamentos', []))
             ->filter(fn ($fila) => is_array($fila) && collect($fila)->filter(fn ($v) => trim((string) $v) !== '')->isNotEmpty())
-            ->values()
-            ->all();
+            ->all(); // se conservan los números de fila para mostrar cada error en su fila
 
         $this->merge(['medicamentos' => $filas]);
     }

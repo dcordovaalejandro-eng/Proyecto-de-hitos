@@ -111,9 +111,13 @@ class HistorialClinicoTest extends TestCase
             'medicamentos' => [['medicamento' => '', 'dosis' => '', 'frecuencia' => '', 'duracion' => '']],
         ])->assertSessionHasErrors('medicamentos');
 
+        // Fila 0 vacía y fila 1 incompleta: el error se marca en la fila 1
         $this->actingAs($this->veterinario)->post("/consultas/{$consulta->id}/recetas", [
-            'medicamentos' => [['medicamento' => 'Amoxicilina', 'dosis' => '', 'frecuencia' => 'cada 8 h', 'duracion' => '5 días']],
-        ])->assertSessionHasErrors('medicamentos.0.dosis');
+            'medicamentos' => [
+                ['medicamento' => '', 'dosis' => '', 'frecuencia' => '', 'duracion' => ''],
+                ['medicamento' => 'Amoxicilina', 'dosis' => '', 'frecuencia' => 'cada 8 h', 'duracion' => '5 días'],
+            ],
+        ])->assertSessionHasErrors('medicamentos.1.dosis');
 
         $this->assertSame(0, Receta::count());
     }

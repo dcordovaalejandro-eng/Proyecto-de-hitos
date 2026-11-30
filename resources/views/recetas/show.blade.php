@@ -16,7 +16,11 @@
     <h1 class="h3 mb-0">Receta digital</h1>
     <div>
         <button type="button" class="btn btn-success" onclick="window.print()">Imprimir</button>
-        <a href="{{ url()->previous() }}" class="btn btn-secondary">Volver</a>
+        {{-- El veterinario vuelve a la consulta; el dueño, a los datos de su mascota --}}
+        <a href="{{ auth()->user()->tieneRol('veterinario')
+                    ? route('consultas.show', $receta->consulta)
+                    : route('mis-mascotas.show', $receta->consulta->mascota) }}"
+           class="btn btn-secondary">Volver</a>
     </div>
 </div>
 
