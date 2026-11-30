@@ -1,12 +1,18 @@
 # Progreso
 
 ## Estado actual
-Fase 2 terminada en la rama `feat/base-auth` (subida, falta abrir/integrar el PR): Laravel 13 + MySQL, login, roles, paneles por rol y gestión del personal. 15 pruebas en verde y verificado en el navegador.
+Fases 1 y 2 terminadas e integradas en `main` (PR #1): análisis, Laravel 13 + MySQL, login, roles, paneles por rol y gestión del personal. 15 pruebas en verde y verificado en el navegador. No hay ramas abiertas ni cambios sin subir.
 
 **Entrega: 04/12/2026.**
 
 ## Siguiente paso
-Integrar el PR de `feat/base-auth` en `main`; luego Fase 3 (propietarios y mascotas, incluye RF-02 registro del dueño) en la rama `feat/propietarios-mascotas`.
+**Fase 3** en la rama `feat/propietarios-mascotas` (crearla desde `main`):
+- Migraciones y modelos `Propietario` (DNI único de 8 dígitos, nombres, teléfono, dirección, `user_id` opcional) y `Mascota` (nombre, especie, raza, sexo, fecha de nacimiento, peso, color, `propietario_id`).
+- RF-04: CRUD y búsqueda de propietarios (admin).
+- RF-05: registrar y editar mascotas de un propietario (admin).
+- RF-02: registro público del dueño (crea `User` rol dueño + `Propietario`).
+- RF-06: el dueño ve sus mascotas en su panel (RN-10: solo las suyas).
+- Seeder: dar ficha de propietario y mascotas a `dueno@clinica.test`; pruebas; probar en navegador; PR con `gh pr create` (título descriptivo); actualizar estados en `docs/informe.md`.
 
 ## Plan por fases
 Cada fase de código se trabaja en su rama y se integra en `main` con pull request.
@@ -14,7 +20,7 @@ Cada fase de código se trabaja en su rama y se integra en `main` con pull reque
 | Fase | Contenido | Rama | Estado |
 |---|---|---|---|
 | 1 | Análisis: RF, RNF, actores y reglas de negocio en `docs/informe.md` | `main` (docs) | Hecha |
-| 2 | Proyecto Laravel base, conexión MySQL, login y roles | `feat/base-auth` | Hecha (PR pendiente) |
+| 2 | Proyecto Laravel base, conexión MySQL, login y roles | `feat/base-auth` | Hecha (PR #1) |
 | 3 | Propietarios y mascotas (CRUD) | `feat/propietarios-mascotas` | Pendiente |
 | 4 | Historial clínico, tratamientos y recetas digitales | `feat/historial-clinico` | Pendiente |
 | 5 | Agenda de consultas y cirugías; el dueño solicita turnos | `feat/agenda` | Pendiente |
@@ -47,7 +53,8 @@ Contraseña de todos: `password` (solo datos de prueba).
 - Dueño: `dueno@clinica.test`
 
 ## Cómo ejecutar
-1. Iniciar Laragon (MySQL).
+1. Iniciar Laragon (*Start All*) para tener MySQL.
+   - `gh` (GitHub CLI) ya está autenticado: los PR se crean con `gh pr create`.
 2. `php artisan migrate:fresh --seed` (crea las tablas y los datos de prueba en `clinica_veterinaria`).
 3. `php artisan serve` y abrir http://localhost:8000
 4. Pruebas: `php artisan test`
@@ -60,3 +67,4 @@ Contraseña de todos: `password` (solo datos de prueba).
 - Definidas tecnología, tipos de usuario, alcance de recordatorios y plan por fases.
 - Fase 1: análisis (requerimientos, actores y reglas de negocio) escrito en `docs/informe.md`.
 - Fase 2: Laravel 13 instalado; login/logout, roles con middleware `rol`, paneles por rol, gestión del personal (RF-01, RF-03). 15 pruebas en verde; probado en navegador (validaciones en español, 403 para veterinario en /usuarios).
+- PR #1 integrado en `main`; rama `feat/base-auth` borrada. Sesión cerrada con todo subido.
