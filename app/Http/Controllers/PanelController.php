@@ -2,6 +2,8 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\Mascota;
+use App\Models\Propietario;
 use App\Models\User;
 use Illuminate\Http\Request;
 use Illuminate\View\View;
@@ -18,9 +20,14 @@ class PanelController extends Controller
         return match ($usuario->rol) {
             User::ROL_ADMIN => view('panel.admin', [
                 'totalPersonal' => User::whereIn('rol', User::ROLES_PERSONAL)->count(),
+                'totalPropietarios' => Propietario::count(),
+                'totalMascotas' => Mascota::count(),
             ]),
             User::ROL_VETERINARIO => view('panel.veterinario'),
-            default => view('panel.dueno'),
+            // El dueño ve solo sus mascotas (RN-10)
+            default => view('panel.dueno', [
+                'mascotas' => $usuario->propietario?->mascotas ?? collect(),
+            ]),
         };
     }
 }

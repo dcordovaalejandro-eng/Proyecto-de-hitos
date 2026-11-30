@@ -33,6 +33,10 @@
 
                     <button class="btn btn-success w-100">Entrar</button>
                 </form>
+
+                <p class="text-center mt-3 mb-0">
+                    ¿Es dueño de una mascota y no tiene cuenta? <a href="{{ route('registro') }}">Crear cuenta</a>
+                </p>
             </div>
         </div>
     </div>

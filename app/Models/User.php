@@ -6,6 +6,7 @@ use Database\Factories\UserFactory;
 use Illuminate\Database\Eloquent\Attributes\Fillable;
 use Illuminate\Database\Eloquent\Attributes\Hidden;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
+use Illuminate\Database\Eloquent\Relations\HasOne;
 use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Notifications\Notifiable;
 
@@ -48,6 +49,12 @@ class User extends Authenticatable
     public function tieneRol(string ...$roles): bool
     {
         return in_array($this->rol, $roles, true);
+    }
+
+    /** Ficha de propietario del usuario (solo los dueños de mascota tienen una). */
+    public function propietario(): HasOne
+    {
+        return $this->hasOne(Propietario::class);
     }
 
     /** Nombre legible del rol, por ejemplo "Veterinario". */
