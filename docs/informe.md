@@ -64,11 +64,11 @@ No incluye:
 | RF-04 | El administrador puede registrar, editar, buscar (por DNI o nombre) y listar propietarios. | Alta | Propietarios y mascotas | Implementado |
 | RF-05 | El administrador puede registrar y editar mascotas asociadas a un propietario (nombre, especie, raza, sexo, fecha de nacimiento, peso y color). | Alta | Propietarios y mascotas | Implementado |
 | RF-06 | El dueño puede ver la lista de sus mascotas y los datos de cada una. | Alta | Propietarios y mascotas | Implementado |
-| RF-07 | El veterinario puede registrar una consulta de una mascota con motivo, peso, diagnóstico y observaciones. | Alta | Historial clínico | Pendiente |
-| RF-08 | El veterinario puede consultar el historial clínico completo de una mascota (consultas, tratamientos, recetas y vacunas) ordenado por fecha. | Alta | Historial clínico | Pendiente |
-| RF-09 | El veterinario puede registrar los tratamientos administrados en una consulta (descripción, dosis y fecha). | Alta | Historial clínico | Pendiente |
-| RF-10 | El veterinario puede emitir una receta digital asociada a una consulta, con uno o más medicamentos (dosis, frecuencia, duración) e indicaciones; la receta se puede ver e imprimir. | Alta | Historial clínico | Pendiente |
-| RF-11 | El dueño puede ver el historial clínico y las recetas de sus mascotas. | Media | Historial clínico | Pendiente |
+| RF-07 | El veterinario puede registrar una consulta de una mascota con motivo, peso, diagnóstico y observaciones. | Alta | Historial clínico | Implementado |
+| RF-08 | El veterinario puede consultar el historial clínico completo de una mascota (consultas, tratamientos, recetas y vacunas) ordenado por fecha. | Alta | Historial clínico | Implementado |
+| RF-09 | El veterinario puede registrar los tratamientos administrados en una consulta (descripción, dosis y fecha). | Alta | Historial clínico | Implementado |
+| RF-10 | El veterinario puede emitir una receta digital asociada a una consulta, con uno o más medicamentos (dosis, frecuencia, duración) e indicaciones; la receta se puede ver e imprimir. | Alta | Historial clínico | Implementado |
+| RF-11 | El dueño puede ver el historial clínico y las recetas de sus mascotas. | Media | Historial clínico | Implementado |
 | RF-12 | El administrador puede agendar una cita (consulta o cirugía) indicando mascota, veterinario, fecha, hora y motivo. | Alta | Agenda | Pendiente |
 | RF-13 | El dueño puede solicitar un turno para una de sus mascotas; la solicitud queda en estado «pendiente». | Alta | Agenda | Pendiente |
 | RF-14 | El administrador puede confirmar o rechazar las solicitudes de turno, y cancelar citas. | Alta | Agenda | Pendiente |
