@@ -46,7 +46,7 @@ No incluye:
 | PHP 8.3 + Laravel | Framework web con patrón MVC |
 | MySQL 8.4 | Base de datos |
 | MySQL Workbench | Modelado de la base de datos |
-| Blade | Vistas |
+| Blade + Bootstrap 5 | Vistas e interfaz |
 | Laragon | Entorno de desarrollo local |
 | Git y GitHub | Control de versiones |
 
@@ -58,9 +58,9 @@ No incluye:
 
 | ID | Requerimiento funcional | Prioridad | Módulo | Estado |
 |---|---|---|---|---|
-| RF-01 | Cualquier usuario puede iniciar y cerrar sesión con su correo y contraseña. | Alta | Acceso | Pendiente |
+| RF-01 | Cualquier usuario puede iniciar y cerrar sesión con su correo y contraseña. | Alta | Acceso | Implementado |
 | RF-02 | Un dueño puede crear su propia cuenta; al registrarse se crea también su ficha de propietario. | Media | Acceso | Pendiente |
-| RF-03 | El administrador puede crear, editar y desactivar cuentas del personal (administradores y veterinarios). | Media | Acceso | Pendiente |
+| RF-03 | El administrador puede crear, editar y desactivar cuentas del personal (administradores y veterinarios). | Media | Acceso | Implementado |
 | RF-04 | El administrador puede registrar, editar, buscar (por DNI o nombre) y listar propietarios. | Alta | Propietarios y mascotas | Pendiente |
 | RF-05 | El administrador puede registrar y editar mascotas asociadas a un propietario (nombre, especie, raza, sexo, fecha de nacimiento, peso y color). | Alta | Propietarios y mascotas | Pendiente |
 | RF-06 | El dueño puede ver la lista de sus mascotas y los datos de cada una. | Alta | Propietarios y mascotas | Pendiente |
