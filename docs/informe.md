@@ -59,11 +59,11 @@ No incluye:
 | ID | Requerimiento funcional | Prioridad | Módulo | Estado |
 |---|---|---|---|---|
 | RF-01 | Cualquier usuario puede iniciar y cerrar sesión con su correo y contraseña. | Alta | Acceso | Implementado |
-| RF-02 | Un dueño puede crear su propia cuenta; al registrarse se crea también su ficha de propietario. | Media | Acceso | Pendiente |
+| RF-02 | Un dueño puede crear su propia cuenta; al registrarse se crea también su ficha de propietario. | Media | Acceso | Implementado |
 | RF-03 | El administrador puede crear, editar y desactivar cuentas del personal (administradores y veterinarios). | Media | Acceso | Implementado |
-| RF-04 | El administrador puede registrar, editar, buscar (por DNI o nombre) y listar propietarios. | Alta | Propietarios y mascotas | Pendiente |
-| RF-05 | El administrador puede registrar y editar mascotas asociadas a un propietario (nombre, especie, raza, sexo, fecha de nacimiento, peso y color). | Alta | Propietarios y mascotas | Pendiente |
-| RF-06 | El dueño puede ver la lista de sus mascotas y los datos de cada una. | Alta | Propietarios y mascotas | Pendiente |
+| RF-04 | El administrador puede registrar, editar, buscar (por DNI o nombre) y listar propietarios. | Alta | Propietarios y mascotas | Implementado |
+| RF-05 | El administrador puede registrar y editar mascotas asociadas a un propietario (nombre, especie, raza, sexo, fecha de nacimiento, peso y color). | Alta | Propietarios y mascotas | Implementado |
+| RF-06 | El dueño puede ver la lista de sus mascotas y los datos de cada una. | Alta | Propietarios y mascotas | Implementado |
 | RF-07 | El veterinario puede registrar una consulta de una mascota con motivo, peso, diagnóstico y observaciones. | Alta | Historial clínico | Pendiente |
 | RF-08 | El veterinario puede consultar el historial clínico completo de una mascota (consultas, tratamientos, recetas y vacunas) ordenado por fecha. | Alta | Historial clínico | Pendiente |
 | RF-09 | El veterinario puede registrar los tratamientos administrados en una consulta (descripción, dosis y fecha). | Alta | Historial clínico | Pendiente |
