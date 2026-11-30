@@ -51,6 +51,12 @@ class Consulta extends Model
         return $this->hasMany(Tratamiento::class)->orderBy('fecha');
     }
 
+    /** Vacunas y desparasitaciones aplicadas en la consulta (RF-17). */
+    public function vacunas(): HasMany
+    {
+        return $this->hasMany(Vacuna::class)->orderBy('id');
+    }
+
     /** Recetas emitidas en la consulta. */
     public function recetas(): HasMany
     {
