@@ -1,20 +1,20 @@
 # Progreso
 
 ## Estado actual
-Análisis escrito en `docs/informe.md` (20 RF, 7 RNF, actores, 10 reglas de negocio), pendiente de revisión del usuario. Aún no hay código.
+Fase 2 terminada en la rama `feat/base-auth` (subida, falta abrir/integrar el PR): Laravel 13 + MySQL, login, roles, paneles por rol y gestión del personal. 15 pruebas en verde y verificado en el navegador.
 
 **Entrega: 04/12/2026.**
 
 ## Siguiente paso
-Revisar el análisis con el usuario; luego Fase 2 (proyecto Laravel base, login y roles) en la rama `feat/base-auth`.
+Integrar el PR de `feat/base-auth` en `main`; luego Fase 3 (propietarios y mascotas, incluye RF-02 registro del dueño) en la rama `feat/propietarios-mascotas`.
 
 ## Plan por fases
 Cada fase de código se trabaja en su rama y se integra en `main` con pull request.
 
 | Fase | Contenido | Rama | Estado |
 |---|---|---|---|
-| 1 | Análisis: RF, RNF, actores y reglas de negocio en `docs/informe.md` | `main` (docs) | Hecha (en revisión) |
-| 2 | Proyecto Laravel base, conexión MySQL, login y roles | `feat/base-auth` | Pendiente |
+| 1 | Análisis: RF, RNF, actores y reglas de negocio en `docs/informe.md` | `main` (docs) | Hecha |
+| 2 | Proyecto Laravel base, conexión MySQL, login y roles | `feat/base-auth` | Hecha (PR pendiente) |
 | 3 | Propietarios y mascotas (CRUD) | `feat/propietarios-mascotas` | Pendiente |
 | 4 | Historial clínico, tratamientos y recetas digitales | `feat/historial-clinico` | Pendiente |
 | 5 | Agenda de consultas y cirugías; el dueño solicita turnos | `feat/agenda` | Pendiente |
@@ -29,6 +29,9 @@ Cada fase de código se trabaja en su rama y se integra en `main` con pull reque
 - 2026-11-30: los recordatorios se muestran solo dentro del sistema (enviar correos exigiría un servidor y queda fuera del alcance).
 - 2026-11-30: el análisis y diseño se rehacen desde cero (no se reutilizan los de hitos anteriores).
 - 2026-11-30: la documentación se escribe en Markdown y se convierte a Word al final.
+- 2026-11-30: login escrito a mano y Bootstrap 5 por CDN, en vez de Laravel Breeze (Tailwind + npm). Motivo: menos código generado, todo explicable en el video y el proyecto corre sin compilar con Node. *(Decisión técnica para el Anexo F.)*
+- 2026-11-30: RF-02 (registro del dueño) se mueve a la fase 3 porque necesita la tabla de propietarios.
+- 2026-11-30: las pruebas automáticas (PHPUnit) usan SQLite en memoria; la aplicación usa MySQL.
 
 ## Datos para la portada
 - Estudiante: David Cordova Alejandro
@@ -37,6 +40,18 @@ Cada fase de código se trabaja en su rama y se integra en `main` con pull reque
 - Código de estudiante: 2018210142
 - Enlace al video: pendiente
 
+## Usuarios de prueba
+Contraseña de todos: `password` (solo datos de prueba).
+- Administrador: `admin@clinica.test`
+- Veterinarios: `veterinario@clinica.test`, `lparedes@clinica.test`
+- Dueño: `dueno@clinica.test`
+
+## Cómo ejecutar
+1. Iniciar Laragon (MySQL).
+2. `php artisan migrate:fresh --seed` (crea las tablas y los datos de prueba en `clinica_veterinaria`).
+3. `php artisan serve` y abrir http://localhost:8000
+4. Pruebas: `php artisan test`
+
 ## Bitácora
 ### 2026-11-30
 - Creados `CLAUDE.md` (rutina de inicio y cierre de sesión) y `PROGRESO.md` (este archivo).
@@ -44,3 +59,4 @@ Cada fase de código se trabaja en su rama y se integra en `main` con pull reque
 - Transcrito el PDF del hito final a `docs/LP3_Hito_Final.md` y resumidas sus reglas en `CLAUDE.md`.
 - Definidas tecnología, tipos de usuario, alcance de recordatorios y plan por fases.
 - Fase 1: análisis (requerimientos, actores y reglas de negocio) escrito en `docs/informe.md`.
+- Fase 2: Laravel 13 instalado; login/logout, roles con middleware `rol`, paneles por rol, gestión del personal (RF-01, RF-03). 15 pruebas en verde; probado en navegador (validaciones en español, 403 para veterinario en /usuarios).
