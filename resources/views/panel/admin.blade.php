@@ -9,6 +9,23 @@
     <div class="col-md-4">
         <div class="card shadow-sm">
             <div class="card-body">
+                <div class="text-muted">Propietarios</div>
+                <div class="display-6">{{ $totalPropietarios }}</div>
+                <a href="{{ route('propietarios.index') }}" class="stretched-link">Gestionar propietarios</a>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="card shadow-sm">
+            <div class="card-body">
+                <div class="text-muted">Mascotas registradas</div>
+                <div class="display-6">{{ $totalMascotas }}</div>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="card shadow-sm">
+            <div class="card-body">
                 <div class="text-muted">Personal registrado</div>
                 <div class="display-6">{{ $totalPersonal }}</div>
                 <a href="{{ route('usuarios.index') }}" class="stretched-link">Gestionar personal</a>
