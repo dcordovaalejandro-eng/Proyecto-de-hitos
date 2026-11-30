@@ -3,6 +3,7 @@
 use App\Http\Controllers\Admin\CitaController;
 use App\Http\Controllers\Admin\MascotaController;
 use App\Http\Controllers\Admin\PropietarioController;
+use App\Http\Controllers\Admin\RecordatorioController;
 use App\Http\Controllers\Admin\UsuarioController;
 use App\Http\Controllers\AuthController;
 use App\Http\Controllers\MisCitasController;
@@ -14,6 +15,7 @@ use App\Http\Controllers\Veterinario\ConsultaController;
 use App\Http\Controllers\Veterinario\PacienteController;
 use App\Http\Controllers\Veterinario\RecetaController;
 use App\Http\Controllers\Veterinario\TratamientoController;
+use App\Http\Controllers\Veterinario\VacunaController;
 use App\Http\Controllers\VerRecetaController;
 use Illuminate\Support\Facades\Route;
 
@@ -55,6 +57,9 @@ Route::middleware('auth')->group(function () {
         Route::patch('citas/{cita}/confirmar', [CitaController::class, 'confirmar'])->name('citas.confirmar');
         Route::patch('citas/{cita}/rechazar', [CitaController::class, 'rechazar'])->name('citas.rechazar');
         Route::patch('citas/{cita}/cancelar', [CitaController::class, 'cancelar'])->name('citas.cancelar');
+
+        // Recordatorios de todos los pacientes (RF-19)
+        Route::get('recordatorios', [RecordatorioController::class, 'index'])->name('recordatorios.index');
     });
 
     // Solo veterinario: historial clínico (RN-07: solo él registra información clínica)
@@ -66,6 +71,7 @@ Route::middleware('auth')->group(function () {
         Route::post('pacientes/{mascota}/consultas', [ConsultaController::class, 'store'])->name('consultas.store');
         Route::get('consultas/{consulta}', [ConsultaController::class, 'show'])->name('consultas.show');
         Route::post('consultas/{consulta}/tratamientos', [TratamientoController::class, 'store'])->name('tratamientos.store');
+        Route::post('consultas/{consulta}/vacunas', [VacunaController::class, 'store'])->name('vacunas.store');
         // Recetas: solo crear y guardar; no se editan (RN-08)
         Route::get('consultas/{consulta}/recetas/create', [RecetaController::class, 'create'])->name('recetas.create');
         Route::post('consultas/{consulta}/recetas', [RecetaController::class, 'store'])->name('recetas.store');

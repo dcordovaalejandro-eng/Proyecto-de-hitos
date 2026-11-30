@@ -30,7 +30,8 @@ class MisMascotasController extends Controller
         abort_unless($propietario && $mascota->propietario_id === $propietario->id, 403);
 
         // Historial clínico de la mascota para el dueño (RF-11)
-        $mascota->load('consultas.veterinario', 'consultas.tratamientos', 'consultas.recetas.medicamentos');
+        $mascota->load('consultas.veterinario', 'consultas.tratamientos', 'consultas.recetas.medicamentos',
+            'consultas.vacunas', 'vacunas', 'recordatorios');
 
         return view('mascotas.show', compact('mascota'));
     }

@@ -65,5 +65,8 @@ return [
         'veterinario_id' => 'veterinario',
         'tipo' => 'tipo',
         'hora' => 'hora',
+        'producto' => 'producto',
+        'fecha_aplicacion' => 'fecha de aplicación',
+        'proxima_dosis' => 'próxima dosis',
     ],
 ];

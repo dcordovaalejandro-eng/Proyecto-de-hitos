@@ -39,6 +39,9 @@ class PacienteController extends Controller
             'consultas.veterinario',
             'consultas.tratamientos',
             'consultas.recetas.medicamentos',
+            'consultas.vacunas',
+            'vacunas',
+            'recordatorios',
         ]);
 
         return view('veterinario.pacientes.show', compact('mascota'));

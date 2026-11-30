@@ -7,6 +7,7 @@ use App\Models\Mascota;
 use Carbon\Carbon;
 use App\Models\Propietario;
 use App\Models\User;
+use App\Models\Vacuna;
 use Illuminate\Database\Seeder;
 
 /**
@@ -86,6 +87,40 @@ class DatabaseSeeder extends Seeder
 
         // Agenda de ejemplo
         $this->crearCitas($firulais, $misha, $rocky, $carlos, $lucia);
+
+        // Vacunas y desparasitaciones con recordatorios próximos y vencidos
+        $this->crearVacunas($firulais, $misha, $rocky, $carlos, $lucia);
+    }
+
+    /**
+     * Vacunas de ejemplo para ver los recordatorios (RN-09):
+     * Firulais tiene una antirrábica «próxima», Rocky una desparasitación «vencida»
+     * y Misha una vacuna vencida que ya se volvió a aplicar (no genera recordatorio).
+     */
+    private function crearVacunas(Mascota $firulais, Mascota $misha, Mascota $rocky, User $carlos, User $lucia): void
+    {
+        $control = $firulais->consultas()->where('motivo', 'Control anual')->first();
+
+        $vacunas = [
+            // [mascota, veterinario, consulta, tipo, producto, aplicada, próxima dosis]
+            [$firulais, $carlos, $control, Vacuna::TIPO_VACUNA, 'Antirrábica', $control->fecha, today()->addDays(20)],
+            [$firulais, $carlos, null, Vacuna::TIPO_DESPARASITACION, 'Drontal Plus', today()->subMonth(), today()->addMonths(2)],
+            [$rocky, $lucia, null, Vacuna::TIPO_DESPARASITACION, 'Bravecto', today()->subMonths(4), today()->subMonth()],
+            [$misha, $lucia, null, Vacuna::TIPO_VACUNA, 'Triple felina', today()->subMonths(13), today()->subMonth()],
+            [$misha, $lucia, null, Vacuna::TIPO_VACUNA, 'Triple felina', today()->subWeeks(2), today()->addYear()],
+        ];
+
+        foreach ($vacunas as [$mascota, $veterinario, $consulta, $tipo, $producto, $aplicada, $proxima]) {
+            Vacuna::create([
+                'mascota_id' => $mascota->id,
+                'veterinario_id' => $veterinario->id,
+                'consulta_id' => $consulta?->id,
+                'tipo' => $tipo,
+                'producto' => $producto,
+                'fecha_aplicacion' => $aplicada->toDateString(),
+                'proxima_dosis' => $proxima->toDateString(),
+            ]);
+        }
     }
 
     /** Citas en distintos estados, en días hábiles a partir de hoy. */

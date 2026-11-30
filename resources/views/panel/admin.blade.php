@@ -25,6 +25,15 @@
         </div>
     </div>
     <div class="col-md-4">
+        <div class="card shadow-sm {{ $totalRecordatorios ? 'border-danger' : '' }}">
+            <div class="card-body">
+                <div class="text-muted">Recordatorios de vacunación</div>
+                <div class="display-6">{{ $totalRecordatorios }}</div>
+                <a href="{{ route('recordatorios.index') }}" class="stretched-link">Ver recordatorios</a>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-4">
         <div class="card shadow-sm">
             <div class="card-body">
                 <div class="text-muted">Propietarios</div>

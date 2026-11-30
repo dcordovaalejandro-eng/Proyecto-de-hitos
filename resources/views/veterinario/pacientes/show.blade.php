@@ -13,5 +13,9 @@
 
 @include('veterinario.pacientes._ficha')
 
+<h2 class="h5 mb-3">Vacunas y desparasitaciones</h2>
+@include('historial._vacunas')
+
+<h2 class="h5 mb-3">Consultas</h2>
 @include('historial._consultas', ['consultas' => $mascota->consultas, 'esVeterinario' => true])
 @endsection

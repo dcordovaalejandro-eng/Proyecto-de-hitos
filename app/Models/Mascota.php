@@ -53,6 +53,18 @@ class Mascota extends Model
         return $this->hasMany(Consulta::class)->orderByDesc('fecha');
     }
 
+    /** Vacunas y desparasitaciones, de la más reciente a la más antigua. */
+    public function vacunas(): HasMany
+    {
+        return $this->hasMany(Vacuna::class)->orderByDesc('fecha_aplicacion');
+    }
+
+    /** Recordatorios de vacunas y desparasitaciones próximas o vencidas (RN-09). */
+    public function recordatorios(): HasMany
+    {
+        return $this->hasMany(Vacuna::class)->recordatorios();
+    }
+
     /** Citas de la mascota. */
     public function citas(): HasMany
     {
