@@ -12,10 +12,19 @@
         <form method="POST" action="{{ route('consultas.store', $mascota) }}" novalidate>
             @csrf
 
+            {{-- Si se atiende una cita de la agenda, se envía su id (RF-16) --}}
+            @if ($cita)
+                <input type="hidden" name="cita_id" value="{{ $cita->id }}">
+                <div class="alert alert-info">
+                    Atendiendo la cita de las {{ $cita->inicio->format('H:i') }} ({{ $cita->nombreTipo() }}).
+                    Al registrar la consulta, la cita quedará como «atendida».
+                </div>
+            @endif
+
             <div class="row">
                 <div class="col-md-9 mb-3">
                     <label for="motivo" class="form-label">Motivo de la consulta</label>
-                    <input type="text" id="motivo" name="motivo" value="{{ old('motivo') }}"
+                    <input type="text" id="motivo" name="motivo" value="{{ old('motivo', $cita?->motivo) }}"
                            class="form-control @error('motivo') is-invalid @enderror" autofocus>
                     @error('motivo') <div class="invalid-feedback">{{ $message }}</div> @enderror
                 </div>

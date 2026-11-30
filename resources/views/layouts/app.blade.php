@@ -24,16 +24,19 @@
                     <li class="nav-item"><a class="nav-link" href="{{ route('panel') }}">Inicio</a></li>
 
                     @if (auth()->user()->tieneRol('admin'))
+                        <li class="nav-item"><a class="nav-link" href="{{ route('citas.index') }}">Agenda</a></li>
                         <li class="nav-item"><a class="nav-link" href="{{ route('propietarios.index') }}">Propietarios</a></li>
                         <li class="nav-item"><a class="nav-link" href="{{ route('usuarios.index') }}">Personal</a></li>
                     @endif
 
                     @if (auth()->user()->tieneRol('veterinario'))
+                        <li class="nav-item"><a class="nav-link" href="{{ route('agenda.index') }}">Mi agenda</a></li>
                         <li class="nav-item"><a class="nav-link" href="{{ route('pacientes.index') }}">Pacientes</a></li>
                     @endif
 
                     @if (auth()->user()->tieneRol('dueno'))
                         <li class="nav-item"><a class="nav-link" href="{{ route('mis-mascotas.index') }}">Mis mascotas</a></li>
+                        <li class="nav-item"><a class="nav-link" href="{{ route('mis-citas.index') }}">Mis citas</a></li>
                     @endif
                 </ul>
 

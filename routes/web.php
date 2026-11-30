@@ -1,12 +1,15 @@
 <?php
 
+use App\Http\Controllers\Admin\CitaController;
 use App\Http\Controllers\Admin\MascotaController;
 use App\Http\Controllers\Admin\PropietarioController;
 use App\Http\Controllers\Admin\UsuarioController;
 use App\Http\Controllers\AuthController;
+use App\Http\Controllers\MisCitasController;
 use App\Http\Controllers\MisMascotasController;
 use App\Http\Controllers\PanelController;
 use App\Http\Controllers\RegistroController;
+use App\Http\Controllers\Veterinario\AgendaController;
 use App\Http\Controllers\Veterinario\ConsultaController;
 use App\Http\Controllers\Veterinario\PacienteController;
 use App\Http\Controllers\Veterinario\RecetaController;
@@ -44,10 +47,19 @@ Route::middleware('auth')->group(function () {
             ->name('mascotas.store');
         Route::get('mascotas/{mascota}/edit', [MascotaController::class, 'edit'])->name('mascotas.edit');
         Route::put('mascotas/{mascota}', [MascotaController::class, 'update'])->name('mascotas.update');
+
+        // Agenda de la clínica (RF-12, RF-14)
+        Route::get('citas', [CitaController::class, 'index'])->name('citas.index');
+        Route::get('citas/create', [CitaController::class, 'create'])->name('citas.create');
+        Route::post('citas', [CitaController::class, 'store'])->name('citas.store');
+        Route::patch('citas/{cita}/confirmar', [CitaController::class, 'confirmar'])->name('citas.confirmar');
+        Route::patch('citas/{cita}/rechazar', [CitaController::class, 'rechazar'])->name('citas.rechazar');
+        Route::patch('citas/{cita}/cancelar', [CitaController::class, 'cancelar'])->name('citas.cancelar');
     });
 
     // Solo veterinario: historial clínico (RN-07: solo él registra información clínica)
     Route::middleware('rol:veterinario')->group(function () {
+        Route::get('agenda', [AgendaController::class, 'index'])->name('agenda.index');
         Route::get('pacientes', [PacienteController::class, 'index'])->name('pacientes.index');
         Route::get('pacientes/{mascota}', [PacienteController::class, 'show'])->name('pacientes.show');
         Route::get('pacientes/{mascota}/consultas/create', [ConsultaController::class, 'create'])->name('consultas.create');
@@ -67,5 +79,10 @@ Route::middleware('auth')->group(function () {
     Route::middleware('rol:dueno')->group(function () {
         Route::get('mis-mascotas', [MisMascotasController::class, 'index'])->name('mis-mascotas.index');
         Route::get('mis-mascotas/{mascota}', [MisMascotasController::class, 'show'])->name('mis-mascotas.show');
+        // Turnos del dueño (RF-13, RN-06)
+        Route::get('mis-citas', [MisCitasController::class, 'index'])->name('mis-citas.index');
+        Route::get('mis-citas/create', [MisCitasController::class, 'create'])->name('mis-citas.create');
+        Route::post('mis-citas', [MisCitasController::class, 'store'])->name('mis-citas.store');
+        Route::patch('mis-citas/{cita}/cancelar', [MisCitasController::class, 'cancelar'])->name('mis-citas.cancelar');
     });
 });

@@ -8,6 +8,15 @@
     <a href="{{ route('pacientes.index') }}" class="btn btn-success">Buscar paciente</a>
 </div>
 
+{{-- Agenda de hoy (RF-15) --}}
+<div class="d-flex justify-content-between align-items-center mb-2">
+    <h2 class="h5 mb-0">Mi agenda de hoy</h2>
+    <a href="{{ route('agenda.index') }}">Ver otros días</a>
+</div>
+<div class="mb-4">
+    @include('veterinario._citas-del-dia')
+</div>
+
 {{-- Últimas consultas atendidas por el veterinario --}}
 <h2 class="h5">Mis últimas consultas</h2>
 <div class="card shadow-sm">
@@ -31,6 +40,4 @@
         </tbody>
     </table>
 </div>
-
-<p class="text-muted mt-4">Próximamente verá aquí su agenda del día.</p>
 @endsection
