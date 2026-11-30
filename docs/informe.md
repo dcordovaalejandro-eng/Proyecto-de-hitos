@@ -74,10 +74,10 @@ No incluye:
 | RF-14 | El administrador puede confirmar o rechazar las solicitudes de turno, y cancelar citas. | Alta | Agenda | Implementado |
 | RF-15 | El veterinario puede ver su agenda filtrada por día. | Alta | Agenda | Implementado |
 | RF-16 | Al registrar la consulta de una cita confirmada, la cita pasa a estado «atendida». | Media | Agenda | Implementado |
-| RF-17 | El veterinario puede registrar vacunas y desparasitaciones aplicadas, con la fecha de la próxima dosis. | Alta | Vacunas y recordatorios | Pendiente |
-| RF-18 | El dueño ve en su panel los recordatorios de vacunas y desparasitaciones próximas y vencidas de sus mascotas. | Alta | Vacunas y recordatorios | Pendiente |
-| RF-19 | El administrador puede ver la lista de recordatorios próximos y vencidos de todos los pacientes. | Media | Vacunas y recordatorios | Pendiente |
-| RF-20 | Cada tipo de usuario ve, al iniciar sesión, un panel de inicio con el resumen que le corresponde. | Baja | Panel | Pendiente |
+| RF-17 | El veterinario puede registrar vacunas y desparasitaciones aplicadas, con la fecha de la próxima dosis. | Alta | Vacunas y recordatorios | Implementado |
+| RF-18 | El dueño ve en su panel los recordatorios de vacunas y desparasitaciones próximas y vencidas de sus mascotas. | Alta | Vacunas y recordatorios | Implementado |
+| RF-19 | El administrador puede ver la lista de recordatorios próximos y vencidos de todos los pacientes. | Media | Vacunas y recordatorios | Implementado |
+| RF-20 | Cada tipo de usuario ve, al iniciar sesión, un panel de inicio con el resumen que le corresponde. | Baja | Panel | Implementado |
 
 ### 2.2 Requerimientos no funcionales
 

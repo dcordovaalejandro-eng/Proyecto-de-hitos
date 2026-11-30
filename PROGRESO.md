@@ -1,18 +1,17 @@
 # Progreso
 
 ## Estado actual
-Fases 1 a 5 terminadas. Las fases 1 a 4 están en `main` (PR #1, #2 y #3). La fase 5 (agenda) está en la rama `feat/agenda` con su PR abierto, pendiente de integrar. 49 pruebas en verde y verificado en el navegador.
+Fases 1 a 6 terminadas: los 20 requerimientos funcionales están implementados. Las fases 1 a 5 están en `main` (PR #1 a #4). La fase 6 (recordatorios) está en la rama `feat/recordatorios` con su PR abierto, pendiente de integrar. 56 pruebas en verde y verificado en el navegador.
 
 **Entrega: 04/12/2026.**
 
 ## Siguiente paso
-1. Integrar el PR de la fase 5 en `main` y hacer `git checkout main && git pull`.
-2. **Fase 6** en la rama `feat/recordatorios` (crearla desde `main`):
-   - Migración y modelo `Vacunacion` (mascota, veterinario, consulta opcional, tipo vacuna/desparasitación, producto, fecha de aplicación, fecha de la próxima dosis).
-   - RF-17: el veterinario registra vacunas y desparasitaciones (desde la consulta o el historial del paciente); aparecen en el historial (RF-08/RF-11).
-   - RN-09: recordatorio «próximo» si faltan 30 días o menos para la próxima dosis; «vencido» si ya pasó y no hay una dosis posterior del mismo tipo (y producto).
-   - RF-18: el dueño ve en su panel los recordatorios de sus mascotas; RF-19: el administrador ve la lista de todos los pacientes.
-   - Seeder con vacunas próximas y vencidas, pruebas, navegador, PR y estados en `docs/informe.md`.
+1. Integrar el PR de la fase 6 en `main` y hacer `git checkout main && git pull`.
+2. **Fase 7** en la rama `feat/pruebas` (crearla desde `main`):
+   - Script SQL de la base: exportar con `mysqldump` (estructura + datos de prueba) a `database/clinica_veterinaria.sql`, para quien no use migraciones.
+   - Revisar que el proyecto corre desde un clon nuevo: `.env.example` completo, `composer install`, `php artisan key:generate`, `php artisan migrate --seed`; escribir esos pasos en el README.
+   - Documentar en `docs/` la tabla de casos de prueba (mínimo 12, ya hay 56 automáticas): ID, RF/RN, pasos, resultado esperado y obtenido.
+   - Repaso general: RNF-04 (paginación de 10 en listados), RNF-05 (vista en pantalla de 360 px), mensajes de éxito/error en cada acción.
 
 ## Plan por fases
 Cada fase de código se trabaja en su rama y se integra en `main` con pull request.
@@ -23,8 +22,8 @@ Cada fase de código se trabaja en su rama y se integra en `main` con pull reque
 | 2 | Proyecto Laravel base, conexión MySQL, login y roles | `feat/base-auth` | Hecha (PR #1) |
 | 3 | Propietarios y mascotas (CRUD) | `feat/propietarios-mascotas` | Hecha (PR #2) |
 | 4 | Historial clínico, tratamientos y recetas digitales | `feat/historial-clinico` | Hecha (PR #3) |
-| 5 | Agenda de consultas y cirugías; el dueño solicita turnos | `feat/agenda` | Hecha (PR abierto) |
-| 6 | Recordatorios de vacunación y desparasitación (dentro del sistema) | `feat/recordatorios` | Pendiente |
+| 5 | Agenda de consultas y cirugías; el dueño solicita turnos | `feat/agenda` | Hecha (PR #4) |
+| 6 | Recordatorios de vacunación y desparasitación (dentro del sistema) | `feat/recordatorios` | Hecha (PR abierto) |
 | 7 | Seeders, script SQL, pruebas (mínimo 12 casos) | `feat/pruebas` | Pendiente |
 | 8 | Diseño UML, evidencias e informe completo; pasar a Word; etiqueta `v1.0` | `docs/informe-final` | Pendiente |
 
@@ -47,6 +46,8 @@ Cada fase de código se trabaja en su rama y se integra en `main` con pull reque
 - 2026-11-30: las citas se eligen en bloques de 30 minutos entre 08:00 y 19:30; una cirugía debe terminar a las 20:00 como máximo. Las citas pendientes también ocupan el horario, para que dos dueños no pidan la misma hora.
 - 2026-11-30: el dueño solo solicita consultas; las cirugías las agenda la clínica.
 - 2026-11-30: el veterinario ve en su agenda solo las citas confirmadas y atendidas; desde «Atender» registra la consulta y la cita pasa a «atendida» (RF-16).
+- 2026-11-30: vacunas y desparasitaciones van en una sola tabla `vacunas` con un campo `tipo`. Se registran desde la consulta. Para RN-09, «dosis posterior del mismo tipo» se interpreta como mismo tipo y mismo producto (una antirrábica no reemplaza a una triple felina).
+- 2026-11-30: la regla de recordatorios está en el modelo `Vacuna` (scope `recordatorios`) y la usan el panel del dueño, la lista del administrador y el historial.
 
 ## Datos para la portada
 - Estudiante: David Cordova Alejandro
@@ -84,3 +85,5 @@ Contraseña de todos: `password` (solo datos de prueba).
 - Fase 4: tablas `consultas`, `tratamientos`, `recetas` y `receta_medicamentos`. El veterinario busca pacientes, ve el historial ordenado por fecha, registra consultas y tratamientos y emite recetas imprimibles. El dueño ve el historial y las recetas de sus mascotas (RN-10). 36 pruebas en verde; probado en navegador (validación por fila en recetas, 403 en receta ajena y en /pacientes para el dueño).
 - PR #3 integrado en `main`.
 - Fase 5: tabla `citas` (y `cita_id` en consultas). Agenda del administrador con filtros, confirmar/rechazar/cancelar; el dueño solicita turnos y cancela según RN-06; agenda diaria del veterinario con «Atender». Reglas RN-03 a RN-06 en el modelo `Cita`. 49 pruebas en verde (13 nuevas); probado en navegador (cruce de horario, confirmación, cita atendida).
+- PR #4 integrado en `main`.
+- Fase 6: tabla `vacunas`. El veterinario registra vacunas y desparasitaciones desde la consulta; el historial muestra su estado (próximo, vencido, al día). Recordatorios en el panel del dueño (RF-18) y lista con filtros para el administrador (RF-19). 56 pruebas en verde (7 nuevas); probado en navegador.
