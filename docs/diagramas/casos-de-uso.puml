@@ -1,0 +1,64 @@
+@startuml casos-de-uso
+' Figura 1. Diagrama de casos de uso del sistema final
+left to right direction
+skinparam packageStyle rectangle
+skinparam shadowing false
+
+actor "Visitante" as Visitante
+actor "Administrador /\nrecepcionista" as Admin
+actor "Veterinario" as Vet
+actor "Dueño de mascota" as Dueno
+
+rectangle "Sistema de Gestión de Clínica Veterinaria" {
+  usecase "CU-01 Iniciar y cerrar sesión" as CU01
+  usecase "CU-02 Registrarse como dueño" as CU02
+  usecase "CU-03 Gestionar personal" as CU03
+  usecase "CU-04 Gestionar propietarios" as CU04
+  usecase "CU-05 Gestionar mascotas" as CU05
+  usecase "CU-06 Ver mis mascotas" as CU06
+  usecase "CU-07 Registrar consulta" as CU07
+  usecase "CU-08 Consultar historial clínico" as CU08
+  usecase "CU-09 Registrar tratamiento" as CU09
+  usecase "CU-10 Emitir receta digital" as CU10
+  usecase "CU-11 Ver historial y recetas\nde mis mascotas" as CU11
+  usecase "CU-12 Agendar cita" as CU12
+  usecase "CU-13 Solicitar turno" as CU13
+  usecase "CU-14 Confirmar, rechazar\no cancelar citas" as CU14
+  usecase "CU-15 Ver agenda del día" as CU15
+  usecase "CU-16 Cancelar mi cita" as CU16
+  usecase "CU-17 Registrar vacuna\no desparasitación" as CU17
+  usecase "CU-18 Ver recordatorios" as CU18
+  usecase "CU-19 Ver panel de inicio" as CU19
+}
+
+Visitante --> CU01
+Visitante --> CU02
+
+Admin --> CU01
+Admin --> CU03
+Admin --> CU04
+Admin --> CU05
+Admin --> CU12
+Admin --> CU14
+Admin --> CU18
+Admin --> CU19
+
+Vet --> CU01
+Vet --> CU15
+Vet --> CU07
+Vet --> CU08
+Vet --> CU19
+
+Dueno --> CU01
+Dueno --> CU06
+Dueno --> CU11
+Dueno --> CU13
+Dueno --> CU16
+Dueno --> CU18
+Dueno --> CU19
+
+CU07 <.. CU09 : <<extend>>
+CU07 <.. CU10 : <<extend>>
+CU07 <.. CU17 : <<extend>>
+CU15 <.. CU07 : <<extend>>\n(botón «Atender»)
+@enduml

@@ -1,24 +1,19 @@
 # Progreso
 
 ## Estado actual
-Fases 1 a 7 terminadas. El código está completo: los 20 requerimientos funcionales están implementados y hay 56 pruebas automáticas en verde. Las fases 1 a 6 están en `main` (PR #1 a #5). La fase 7 (script SQL, instalación y casos de prueba) está en la rama `feat/pruebas` con su PR abierto, pendiente de integrar. Falta la fase 8: documentación final y etiqueta `v1.0`.
+Fases 1 a 7 terminadas e integradas en `main` (PR #1 a #6). El código está completo: 20 requerimientos funcionales implementados y 56 pruebas en verde. La fase 8 está en la rama `docs/informe-final`, con `docs/informe.md` completo en sus 5 capítulos (30 figuras), salvo los datos que solo conoce el estudiante.
 
 **Entrega: 04/12/2026.**
 
-## Al retomar (sesión cerrada el 30/11/2026)
-- La copia local quedó en la rama `feat/pruebas`, sin cambios pendientes y todo subido a GitHub.
-- Único PR abierto: **#6** (fase 7). Las fases 1 a 6 ya están en `main`.
-- MySQL quedó apagado. Abrir Laragon y pulsar *Start All*; si MySQL no arranca, pulsar *Stop* y luego *Start All*. La base `clinica_veterinaria` conserva los datos de prueba (si hace falta: `php artisan migrate:fresh --seed`).
+## Al retomar
+- Rama de trabajo: `docs/informe-final`.
+- MySQL: abrir Laragon y pulsar *Start All*.
+- Diagramas en `docs/diagramas/` (`.puml` y `.png`, generados con el servidor público de PlantUML porque no hay Java). Capturas en `docs/capturas/` (tomadas con Edge sin ventana mediante un script de Node; si cambia la interfaz, se vuelven a tomar).
 
 ## Siguiente paso
-1. Integrar el PR #6 en `main` (`gh pr merge 6 --merge --delete-branch`) y hacer `git checkout main && git pull`.
-2. **Fase 8** en la rama `docs/informe-final` (crearla desde `main`). Completar `docs/informe.md` según `docs/LP3_Hito_Final.md`:
-   - Portada (datos en «Datos para la portada»), cap. 1 Introducción, cap. 2 ya hecho (agregar tabla de cambios respecto al análisis inicial, Anexo B).
-   - Cap. 3 Diseño: diagramas UML en PlantUML (casos de uso + 3 especificaciones, clases, 2 de secuencia, modelo de datos igual al script `database/clinica_veterinaria.sql`), exportados a imagen con título «Figura N.».
-   - Cap. 4 Evidencias: matriz de trazabilidad (Anexo D), casos de prueba (`docs/casos-de-prueba.md`), capturas por funcionalidad, historial de Git, 5 errores y 3 decisiones (Anexo F, ver «Decisiones» de este archivo), bitácora, instalación y usuarios (README), lecciones aprendidas.
-   - Cap. 5 Conclusiones. Convertir a Word (`docs/informe.docx`).
-   - Etiqueta `v1.0` sobre `main` al terminar.
-   - Pendiente del estudiante: grabar el video (máx. 20 min) y poner el enlace en el Word.
+1. Abrir `docs/informe.docx` en Word y aceptar «actualizar campos» para que se llene el índice. Revisar que las figuras y tablas se vean bien.
+2. **Pendiente del estudiante:** grabar el video (máx. 20 min, guion sugerido en `docs/LP3_Hito_Final.md`, sección 6), subirlo como «no listado» y poner el enlace en la portada (fila «Video») y, si quiere, las horas en la bitácora (sección 4.6). Se puede editar directamente en el Word o en `docs/informe.md` y regenerar el Word.
+3. Integrar el PR #7 en `main` y crear la etiqueta `v1.0` sobre `main` (`git tag v1.0 && git push origin v1.0`) cuando el Word esté final.
 
 ## Plan por fases
 Cada fase de código se trabaja en su rama y se integra en `main` con pull request.
@@ -31,15 +26,15 @@ Cada fase de código se trabaja en su rama y se integra en `main` con pull reque
 | 4 | Historial clínico, tratamientos y recetas digitales | `feat/historial-clinico` | Hecha (PR #3) |
 | 5 | Agenda de consultas y cirugías; el dueño solicita turnos | `feat/agenda` | Hecha (PR #4) |
 | 6 | Recordatorios de vacunación y desparasitación (dentro del sistema) | `feat/recordatorios` | Hecha (PR #5) |
-| 7 | Seeders, script SQL, pruebas (mínimo 12 casos) | `feat/pruebas` | Hecha (PR abierto) |
-| 8 | Diseño UML, evidencias e informe completo; pasar a Word; etiqueta `v1.0` | `docs/informe-final` | Pendiente |
+| 7 | Seeders, script SQL, pruebas (mínimo 12 casos) | `feat/pruebas` | Hecha (PR #6) |
+| 8 | Diseño UML, evidencias e informe completo; pasar a Word; etiqueta `v1.0` | `docs/informe-final` | En curso |
 
 ## Decisiones
 - 2026-11-30: rutina de sesión descrita en `CLAUDE.md`.
 - 2026-11-30: tecnología **Laravel (PHP 8.3) + MySQL 8.4**, entorno local con **Laragon**; modelado de BD con MySQL Workbench.
 - 2026-11-30: tipos de usuario: **administrador/recepcionista**, **veterinario** y **dueño de mascota**.
 - 2026-11-30: los recordatorios se muestran solo dentro del sistema (enviar correos exigiría un servidor y queda fuera del alcance).
-- 2026-11-30: el análisis y diseño se rehacen desde cero (no se reutilizan los de hitos anteriores).
+- 2026-11-30: el análisis y diseño se hacen desde cero (el estudiante no entregó los hitos 1 y 2).
 - 2026-11-30: la documentación se escribe en Markdown y se convierte a Word al final.
 - 2026-11-30: login escrito a mano y Bootstrap 5 por CDN, en vez de Laravel Breeze (Tailwind + npm). Motivo: menos código generado, todo explicable en el video y el proyecto corre sin compilar con Node. *(Decisión técnica para el Anexo F.)*
 - 2026-11-30: RF-02 (registro del dueño) se mueve a la fase 3 porque necesita la tabla de propietarios.
@@ -57,6 +52,9 @@ Cada fase de código se trabaja en su rama y se integra en `main` con pull reque
 - 2026-11-30: la regla de recordatorios está en el modelo `Vacuna` (scope `recordatorios`) y la usan el panel del dueño, la lista del administrador y el historial.
 - 2026-11-30: el script `database/clinica_veterinaria.sql` se genera con `mysqldump` después de `migrate:fresh --seed`; trae fechas fijas, por eso el README recomienda las migraciones y deja el script como alternativa. Si cambian las tablas o el seeder, hay que volver a generarlo.
 - 2026-11-30: las tablas van dentro de `.table-responsive` para cumplir RNF-05 (pantallas de 360 px).
+- 2026-11-30: el Word se genera desde `docs/informe.md` con un script de Node y la librería `docx` (no hay pandoc ni LibreOffice): portada, índice automático, un capítulo por página, tablas y figuras.
+- 2026-11-30: no hubo hitos 1 y 2; en el informe, la evolución se muestra por fases y la bitácora es de una sola semana. Las horas las indica el estudiante (no se deducen de los commits, que se hicieron por bloques).
+- 2026-11-30: diagramas UML en PlantUML (fuentes `.puml` en el repositorio). En el diagrama de clases solo se dibuja una flecha de herencia hacia `Model` y una nota indica que las demás clases también heredan, para que sea legible. Especificaciones detalladas: CU-13 Solicitar turno, CU-07 Registrar consulta y CU-10 Emitir receta. Secuencias: solicitar turno y registrar consulta.
 
 ## Datos para la portada
 - Estudiante: David Cordova Alejandro
@@ -100,3 +98,7 @@ Contraseña de todos: `password` (solo datos de prueba).
 - PR #5 integrado en `main`.
 - Fase 7: script SQL `database/clinica_veterinaria.sql` (probado importándolo en una base temporal); instalación probada desde un clon nuevo de GitHub (`composer install`, `key:generate`, `migrate --seed`, 56 pruebas y servidor respondiendo); sección de instalación y usuarios en el README; tablas desplazables en pantallas de 360 px; `docs/casos-de-prueba.md` con 26 casos.
 - Sesión cerrada: todo subido; PR #6 abierto; MySQL apagado.
+- PR #6 integrado en `main`. Fase 8 iniciada en `docs/informe-final`: tabla de cambios (Anexo B) y capítulo 3 completo (casos de uso con 3 especificaciones, clases, 2 secuencias y modelo de datos, en `docs/diagramas/`).
+- Capítulos 4 y 5 del informe: matriz de trazabilidad, 26 casos de prueba, 25 capturas (Figuras 6 a 30), historial de Git, 5 errores y 5 decisiones, bitácora, instalación, lecciones aprendidas y conclusiones. 56 pruebas en verde.
+- Informe corregido: no hubo hitos 1 y 2; evolución por fases y bitácora de una semana.
+- Word generado: `docs/informe.docx` (30 figuras, 21 tablas). PR #7 abierto.

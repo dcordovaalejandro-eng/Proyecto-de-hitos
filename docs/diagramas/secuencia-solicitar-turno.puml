@@ -1,0 +1,40 @@
+@startuml secuencia-solicitar-turno
+' Figura 3. Secuencia: el dueño solicita un turno (RF-13)
+skinparam shadowing false
+autonumber
+
+actor "Dueño" as Dueno
+boundary "Vista\nmis-citas/create" as Vista
+control "VerificarRol\n(rol:dueno)" as MW
+control "CitaRequest" as Req
+control "MisCitasController" as Ctrl
+entity "Cita" as Modelo
+database "MySQL\n(tabla citas)" as BD
+
+Dueno -> Vista : completa mascota, veterinario,\nfecha, hora y motivo
+Vista -> MW : POST /mis-citas
+MW -> MW : tieneRol('dueno')
+MW -> Req : continúa
+Req -> Req : rules(): campos obligatorios,\nmascota propia (RN-10), solo consulta
+Req -> Modelo : errorDeHorario(inicio, tipo)  [RN-03]
+Modelo --> Req : null o mensaje
+Req -> Modelo : hayCruce(veterinarioId, inicio, fin)  [RN-04]
+Modelo -> BD : SELECT EXISTS ... citas activas\nque se superponen
+BD --> Modelo : verdadero / falso
+Modelo --> Req : resultado
+
+alt datos no válidos o hay cruce
+  Req --> Vista : redirige con errores en español
+  Vista --> Dueno : muestra el error junto al campo
+else datos válidos
+  Req -> Ctrl : store(request)
+  Ctrl -> Req : datosCita()
+  Req --> Ctrl : mascota, veterinario, tipo, inicio, fin, motivo
+  Ctrl -> Modelo : create(datos + estado 'pendiente')  [RN-05]
+  Modelo -> BD : INSERT INTO citas
+  BD --> Modelo : id
+  Modelo --> Ctrl : cita
+  Ctrl --> Vista : redirect mis-citas.index\ncon mensaje de éxito
+  Vista --> Dueno : «Solicitud enviada. La clínica\nla confirmará en breve.»
+end
+@enduml

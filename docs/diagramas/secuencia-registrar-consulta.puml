@@ -1,0 +1,50 @@
+@startuml secuencia-registrar-consulta
+' Figura 4. Secuencia: el veterinario atiende una cita y registra la consulta (RF-07, RF-16)
+skinparam shadowing false
+autonumber
+
+actor "Veterinario" as Vet
+boundary "Vista\nveterinario/consultas/create" as Vista
+control "VerificarRol\n(rol:veterinario)" as MW
+control "ConsultaRequest" as Req
+control "ConsultaController" as Ctrl
+entity "Cita" as Cita
+entity "Mascota" as Mascota
+entity "Consulta" as Consulta
+database "MySQL" as BD
+
+Vet -> Vista : completa motivo, peso,\ndiagnóstico y observaciones
+Vista -> MW : POST /pacientes/{mascota}/consultas
+MW -> MW : tieneRol('veterinario')
+MW -> Req : continúa
+Req -> Req : rules(): campos obligatorios y formatos
+
+alt datos no válidos
+  Req --> Vista : redirige con errores en español
+  Vista --> Vet : muestra el error junto al campo
+else datos válidos
+  Req -> Ctrl : store(request, mascota)
+  opt viene de la agenda (cita_id)
+    Ctrl -> Cita : citaPorAtender(): misma mascota,\nmismo veterinario, estado 'confirmada'
+    Cita -> BD : SELECT * FROM citas WHERE ...
+    BD --> Cita : fila (o error 404)
+    Cita --> Ctrl : cita
+  end
+  group DB::transaction
+    Ctrl -> Mascota : consultas()->create(datos + veterinario_id + fecha)
+    Mascota -> Consulta : create
+    Consulta -> BD : INSERT INTO consultas
+    BD --> Consulta : id
+    opt hay cita
+      Ctrl -> Cita : update(estado 'atendida')  [RF-16]
+      Cita -> BD : UPDATE citas
+    end
+    opt se midió el peso
+      Ctrl -> Mascota : update(peso)
+      Mascota -> BD : UPDATE mascotas
+    end
+  end
+  Ctrl --> Vista : redirect consultas.show\ncon mensaje de éxito
+  Vista --> Vet : «Consulta registrada. Puede agregar\ntratamientos y emitir una receta.»
+end
+@enduml
