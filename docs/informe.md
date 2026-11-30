@@ -225,7 +225,267 @@ No se muestran las tablas internas de Laravel (`sessions`, `cache`, `cache_locks
 | vacunas | consulta_id | consultas.id | SET NULL |
 
 ## 4. Evidencias de desarrollo
-*(Se completa durante el desarrollo.)*
+
+### 4.1 Matriz de trazabilidad
+Los casos de uso son los de la Figura 1 y los casos de prueba (CP) son los de la sección 4.2. Las rutas de los controladores son relativas a `app/Http/Controllers`, y las de los modelos, a `app/Models`.
+
+| Requerimiento | Caso de uso | Clases o archivos que lo implementan | Prueba que lo verifica |
+|---|---|---|---|
+| RF-01 | CU-01 Iniciar y cerrar sesión | `AuthController`, `User`, `Middleware/VerificarRol`, `auth/login.blade.php` | CP-01, CP-02, CP-03 |
+| RF-02 | CU-02 Registrarse como dueño | `RegistroController`, `RegistroRequest`, `User`, `Propietario`, `auth/registro.blade.php` | CP-09 |
+| RF-03 | CU-03 Gestionar personal | `Admin/UsuarioController`, `UsuarioRequest`, `User`, `admin/usuarios/*` | CP-03, CP-04 |
+| RF-04 | CU-04 Gestionar propietarios | `Admin/PropietarioController`, `PropietarioRequest`, `Propietario` (`scopeBuscar`), `admin/propietarios/*` | CP-06, CP-07 |
+| RF-05 | CU-05 Gestionar mascotas | `Admin/MascotaController`, `MascotaRequest`, `Mascota`, `admin/mascotas/*` | CP-08 |
+| RF-06 | CU-06 Ver mis mascotas | `MisMascotasController`, `Mascota`, `mascotas/index.blade.php`, `mascotas/show.blade.php` | CP-10 |
+| RF-07 | CU-07 Registrar consulta | `Veterinario/ConsultaController`, `ConsultaRequest`, `Consulta`, `veterinario/consultas/*` | CP-11, CP-21 |
+| RF-08 | CU-08 Consultar historial clínico | `Veterinario/PacienteController`, `Mascota`, `Consulta`, `historial/_consultas.blade.php` | CP-12 |
+| RF-09 | CU-09 Registrar tratamiento | `Veterinario/TratamientoController`, `TratamientoRequest`, `Tratamiento` | `HistorialClinicoTest::test_veterinario_registra_un_tratamiento` |
+| RF-10 | CU-10 Emitir receta digital | `Veterinario/RecetaController`, `RecetaRequest`, `Receta`, `RecetaMedicamento`, `VerRecetaController`, `recetas/show.blade.php` | CP-13, CP-14 |
+| RF-11 | CU-11 Ver historial y recetas de mis mascotas | `MisMascotasController`, `VerRecetaController` | CP-15 |
+| RF-12 | CU-12 Agendar cita | `Admin/CitaController`, `CitaRequest`, `Cita` (`errorDeHorario`, `hayCruce`) | CP-17, CP-18 |
+| RF-13 | CU-13 Solicitar turno | `MisCitasController`, `CitaRequest`, `Cita`, `mis-citas/create.blade.php` | CP-18, CP-19 |
+| RF-14 | CU-14 Confirmar, rechazar o cancelar citas | `Admin/CitaController`, `Cita`, `admin/citas/index.blade.php` | CP-19 |
+| RF-15 | CU-15 Ver agenda del día | `Veterinario/AgendaController`, `Cita`, `veterinario/agenda.blade.php` | CP-21 |
+| RF-16 | CU-07 Registrar consulta (desde CU-15) | `Veterinario/ConsultaController` (`store`, `citaPorAtender`), `Cita` | CP-21 |
+| RF-17 | CU-17 Registrar vacuna o desparasitación | `Veterinario/VacunaController`, `VacunaRequest`, `Vacuna`, `historial/_vacunas.blade.php` | CP-22 |
+| RF-18 | CU-18 Ver recordatorios | `PanelController`, `Vacuna` (`scopeRecordatorios`), `panel/dueno.blade.php` | CP-23, CP-24, CP-25 |
+| RF-19 | CU-18 Ver recordatorios | `Admin/RecordatorioController`, `Vacuna`, `admin/recordatorios/index.blade.php` | CP-25 |
+| RF-20 | CU-19 Ver panel de inicio | `PanelController`, `panel/*.blade.php` | CP-01, `AutenticacionTest::test_cada_rol_ve_su_panel` |
+
+### 4.2 Casos de prueba
+Se probó de dos formas:
+- **Pruebas automáticas:** 56 pruebas de PHPUnit en `tests/Feature/` (199 verificaciones). Se ejecutan con `php artisan test` sobre una base SQLite en memoria. Las pruebas de la agenda y de los recordatorios fijan la fecha actual para que el resultado no dependa del día en que se ejecutan.
+- **Pruebas manuales:** se recorrió cada funcionalidad en el navegador con los usuarios de prueba.
+
+Resultado de la última ejecución (30/11/2026): **56 pruebas aprobadas, 0 fallos.**
+
+| N.º | Caso de prueba | Pasos | Esperado / obtenido | Estado |
+|---|---|---|---|---|
+| CP-01 | Iniciar sesión con datos correctos (RF-01) | Entrar a `/login` con `admin@clinica.test` / `password` | Entra al panel con «Bienvenido, Ana Torres.» / Igual | Aprobado |
+| CP-02 | Contraseña incorrecta (RF-01) | Correo válido y contraseña equivocada | Error «El correo o la contraseña son incorrectos…» / Igual | Aprobado |
+| CP-03 | Usuario desactivado (RF-03) | El administrador desactiva a un veterinario; este intenta entrar | No inicia sesión y ve el error / Igual | Aprobado |
+| CP-04 | Página de otro rol (RNF-02) | Como veterinario o dueño, abrir `/usuarios` o `/propietarios` | Página 403 / Igual | Aprobado |
+| CP-05 | Contraseña cifrada (RNF-01) | Crear un usuario y revisar la columna `password` | Hash bcrypt, nunca el texto / Igual | Aprobado |
+| CP-06 | DNI inválido o repetido (RF-04, RN-02) | Registrar propietario con DNI `1234` y luego con uno existente | «El campo DNI debe tener 8 dígitos.» y «Ya existe un propietario registrado con ese DNI.» / Igual | Aprobado |
+| CP-07 | Buscar propietario (RF-04) | Buscar `41236587` y luego `Quispe` | Solo aparece Jorge Quispe Mamani / Igual | Aprobado |
+| CP-08 | Mascota con datos inválidos (RF-05) | Enviar vacío, o con nacimiento futuro y peso negativo | Errores en español junto a cada campo / Igual | Aprobado |
+| CP-09 | Registro con DNI ya cargado (RF-02) | Crear cuenta con el DNI 41236587 | Se liga la ficha y el dueño ve a Rocky / Igual | Aprobado |
+| CP-10 | Mascota ajena (RF-06, RN-10) | Como María, abrir `/mis-mascotas/{id}` de otra persona | Página 403 / Igual | Aprobado |
+| CP-11 | Consulta sin datos obligatorios (RF-07) | Enviar sin motivo ni diagnóstico | «El campo motivo es obligatorio», «El campo diagnóstico es obligatorio» / Igual | Aprobado |
+| CP-12 | Historial ordenado (RF-08) | Abrir el historial de una mascota con dos consultas | La más reciente aparece primero / Igual | Aprobado |
+| CP-13 | Receta con una fila incompleta (RF-10) | Primera fila completa; en la segunda solo el nombre | «Indique la dosis / la frecuencia / la duración» en la segunda fila / Igual | Aprobado |
+| CP-14 | La receta no se modifica (RN-08) | Enviar `PUT /recetas/{id}` | Respuesta 405 / Igual | Aprobado |
+| CP-15 | Recetas propias y ajenas (RF-11, RN-10) | Como María, abrir su receta y una de Rocky | Ve la suya; la ajena da 403 / Igual | Aprobado |
+| CP-16 | Solo el veterinario registra (RN-07) | Como administrador o dueño, enviar una consulta o vacuna | 403, no se guarda / Igual | Aprobado |
+| CP-17 | Cita fuera de horario (RN-03) | Domingo, hora pasada o cirugía a las 19:00 | Error junto al campo hora / Igual | Aprobado |
+| CP-18 | Cruce de citas (RN-04) | Turno a las 11:00 con un veterinario que opera de 10:00 a 12:00 | «El veterinario ya tiene una cita en ese horario…»; a las 12:00 se acepta / Igual | Aprobado |
+| CP-19 | Solicitud y confirmación (RF-13, RF-14) | El dueño solicita; el administrador confirma | Pasa de «Pendiente» a «Confirmada» / Igual | Aprobado |
+| CP-20 | Cancelar con menos de 24 h (RN-06) | El dueño cancela una cita confirmada dentro de 23 h | «No se puede cancelar: …24 horas de anticipación.» / Igual | Aprobado |
+| CP-21 | Atender desde la agenda (RF-15, RF-16) | «Atender» y registrar la consulta | La cita pasa a «Atendida» / Igual | Aprobado |
+| CP-22 | Próxima dosis inválida (RF-17) | Próxima dosis antes de la aplicación | «La próxima dosis debe ser posterior a la fecha de aplicación.» / Igual | Aprobado |
+| CP-23 | Recordatorio próximo y vencido (RN-09) | Dosis a 23 días, vencida hace 7, a 2 meses y sin fecha | Solo las dos primeras: «Próximo» y «Vencido» / Igual | Aprobado |
+| CP-24 | Dosis nueva quita el recordatorio (RN-09) | Triple felina vencida y luego nueva dosis del mismo producto | La vencida deja de aparecer / Igual | Aprobado |
+| CP-25 | Recordatorios por rol (RF-18, RF-19) | Entrar como María y como administradora | María ve solo los suyos; la administradora ve todos y filtra / Igual | Aprobado |
+| CP-26 | Celular de 360 px (RNF-05) | Abrir la agenda con 360 × 740 | No se desborda; las tablas se desplazan / Igual | Aprobado |
+
+La relación de cada caso con su prueba automática está en `docs/casos-de-prueba.md`.
+
+| Archivo de pruebas | Requerimientos | Pruebas |
+|---|---|---|
+| `AutenticacionTest` | RF-01, RF-20, RNF-01, RNF-02 | 8 |
+| `GestionPersonalTest` | RF-03 | 7 |
+| `PropietariosMascotasTest` | RF-04, RF-05, RN-02 | 7 |
+| `RegistroDuenoTest` | RF-02, RF-06, RN-10 | 4 |
+| `HistorialClinicoTest` | RF-07 a RF-11, RN-07, RN-08, RN-10 | 10 |
+| `AgendaTest` | RF-12 a RF-16, RN-03 a RN-06 | 13 |
+| `RecordatoriosTest` | RF-17 a RF-19, RN-09 | 7 |
+| **Total** | | **56** |
+
+### 4.3 Capturas del sistema
+Las capturas se tomaron con los datos de prueba (`php artisan migrate:fresh --seed`) y están en `docs/capturas/`.
+
+![Figura 6. Inicio de sesión (RF-01)](capturas/01-login.png)
+
+**Figura 6.** Inicio de sesión (RF-01). Formulario de acceso con correo y contraseña; es la página inicial para quien no tiene sesión.
+
+![Figura 7. Crear cuenta de dueño (RF-02)](capturas/02-registro.png)
+
+**Figura 7.** Crear cuenta de dueño (RF-02). El dueño se registra con su DNI y sus datos; si la clínica ya tenía su ficha, se liga a la nueva cuenta.
+
+![Figura 8. Panel del administrador (RF-20)](capturas/03-panel-admin.png)
+
+**Figura 8.** Panel del administrador (RF-20). Resumen con las citas de hoy, las solicitudes pendientes, los recordatorios y los totales de propietarios, mascotas y personal.
+
+![Figura 9. Gestión del personal (RF-03)](capturas/04-personal.png)
+
+**Figura 9.** Gestión del personal (RF-03). Lista de administradores y veterinarios, con opciones para editar y desactivar cuentas.
+
+![Figura 10. Lista y búsqueda de propietarios (RF-04)](capturas/05-propietarios.png)
+
+**Figura 10.** Lista y búsqueda de propietarios (RF-04). Búsqueda por DNI o nombre y listado paginado de propietarios.
+
+![Figura 11. Ficha del propietario (RF-04, RF-05)](capturas/06-propietario-detalle.png)
+
+**Figura 11.** Ficha del propietario (RF-04, RF-05). Datos del propietario y sus mascotas, con los botones para agregar y editar mascotas.
+
+![Figura 12. Validación al registrar una mascota (RF-05, RNF-03)](capturas/07-mascota-validacion.png)
+
+**Figura 12.** Validación al registrar una mascota (RF-05, RNF-03). Al enviar el formulario vacío, cada campo obligatorio muestra su error en español.
+
+![Figura 13. Agenda de la clínica (RF-14)](capturas/08-agenda-admin.png)
+
+**Figura 13.** Agenda de la clínica (RF-14). Citas con filtros por fecha y estado; las solicitudes pendientes se confirman o rechazan.
+
+![Figura 14. Agendar una cita (RF-12)](capturas/09-agendar-cita.png)
+
+**Figura 14.** Agendar una cita (RF-12). El administrador elige mascota, veterinario, tipo (consulta o cirugía), fecha, hora y motivo.
+
+![Figura 15. Recordatorios de todos los pacientes (RF-19)](capturas/10-recordatorios-admin.png)
+
+**Figura 15.** Recordatorios de todos los pacientes (RF-19). Vacunas y desparasitaciones próximas y vencidas, con filtro por estado.
+
+![Figura 16. Panel del veterinario (RF-20)](capturas/11-panel-veterinario.png)
+
+**Figura 16.** Panel del veterinario (RF-20). Búsqueda de pacientes, la agenda de hoy y sus últimas consultas.
+
+![Figura 17. Agenda del día del veterinario (RF-15)](capturas/12-agenda-veterinario.png)
+
+**Figura 17.** Agenda del día del veterinario (RF-15). Citas confirmadas del día elegido, con los botones «Historial» y «Atender».
+
+![Figura 18. Búsqueda de pacientes (RF-08)](capturas/13-pacientes.png)
+
+**Figura 18.** Búsqueda de pacientes (RF-08). El veterinario busca una mascota por su nombre o por el DNI o nombre del propietario.
+
+![Figura 19. Historial clínico (RF-08)](capturas/14-historial-clinico.png)
+
+**Figura 19.** Historial clínico (RF-08). Consultas, tratamientos, recetas, vacunas y desparasitaciones de la mascota, de la más reciente a la más antigua.
+
+![Figura 20. Registrar consulta (RF-07)](capturas/15-registrar-consulta.png)
+
+**Figura 20.** Registrar consulta (RF-07). Formulario con motivo, peso, diagnóstico y observaciones.
+
+![Figura 21. Detalle de la consulta (RF-09, RF-17)](capturas/16-detalle-consulta.png)
+
+**Figura 21.** Detalle de la consulta (RF-09, RF-17). Desde aquí se registran los tratamientos y las vacunas o desparasitaciones, y se emite la receta.
+
+![Figura 22. Emitir receta digital (RF-10)](capturas/17-emitir-receta.png)
+
+**Figura 22.** Emitir receta digital (RF-10). Hasta 5 medicamentos con dosis, frecuencia y duración, más las indicaciones.
+
+![Figura 23. Receta lista para imprimir (RF-10)](capturas/18-receta.png)
+
+**Figura 23.** Receta lista para imprimir (RF-10). Receta numerada con los datos del paciente, del veterinario y los medicamentos.
+
+![Figura 24. Panel del dueño con recordatorios (RF-18, RF-20)](capturas/19-panel-dueno.png)
+
+**Figura 24.** Panel del dueño con recordatorios (RF-18, RF-20). Recordatorios de vacunas de sus mascotas, sus mascotas y sus próximas citas.
+
+![Figura 25. Mis mascotas (RF-06)](capturas/20-mis-mascotas.png)
+
+**Figura 25.** Mis mascotas (RF-06). El dueño ve solo sus mascotas.
+
+![Figura 26. Historial de la mascota visto por el dueño (RF-11)](capturas/21-historial-dueno.png)
+
+**Figura 26.** Historial de la mascota visto por el dueño (RF-11). Datos de la mascota, sus consultas, recetas y vacunas.
+
+![Figura 27. Mis citas (RF-13, RN-06)](capturas/22-mis-citas.png)
+
+**Figura 27.** Mis citas (RF-13, RN-06). Citas del dueño con su estado; puede cancelar las que cumplen la regla de 24 horas.
+
+![Figura 28. Solicitar turno (RF-13)](capturas/23-solicitar-turno.png)
+
+**Figura 28.** Solicitar turno (RF-13). El dueño elige su mascota, el veterinario, la fecha y la hora; la solicitud nace pendiente.
+
+![Figura 29. Acceso denegado (RNF-02)](capturas/24-acceso-denegado.png)
+
+**Figura 29.** Acceso denegado (RNF-02). Un dueño que intenta abrir la gestión del personal recibe el error 403.
+
+![Figura 30. Vista en un celular de 360 px (RNF-05)](capturas/25-celular-360.png)
+
+**Figura 30.** Vista en un celular de 360 px (RNF-05). El menú se pliega y las tablas se desplazan dentro de su tarjeta.
+
+### 4.4 Historial de Git
+- Repositorio: https://github.com/dcordovaalejandro-eng/Proyecto-de-hitos
+- Commits en `main`: **46** (incluye los 6 merges de los pull requests), con mensajes en formato `tipo: descripción` (`feat:`, `fix:`, `test:`, `docs:`, `chore:`).
+- Ramas de trabajo: `feat/base-auth`, `feat/propietarios-mascotas`, `feat/historial-clinico`, `feat/agenda`, `feat/recordatorios`, `feat/pruebas` y `docs/informe-final`.
+- Etiqueta final: `v1.0` sobre `main`.
+
+| PR | Rama | Contenido | Commits principales |
+|---|---|---|---|
+| #1 | `feat/base-auth` | Proyecto Laravel, MySQL, login, roles y gestión del personal | `fbf3d67`, `d5f3eff`, `839558b`, `1ea6215` |
+| #2 | `feat/propietarios-mascotas` | Propietarios, mascotas y registro del dueño | `722e306`, `208356c`, `7837de6`, `9118691` |
+| #3 | `feat/historial-clinico` | Consultas, tratamientos y recetas | `9dbb78a`, `d960cda`, `6e3eb2b`, `726ff8c` |
+| #4 | `feat/agenda` | Agenda de consultas y cirugías | `615c7a1`, `297a0d6`, `34e1397`, `fcc4b1b` |
+| #5 | `feat/recordatorios` | Vacunas, desparasitaciones y recordatorios | `210c534`, `8d5efac`, `29d78b0`, `0dc8a8f` |
+| #6 | `feat/pruebas` | Script SQL, instalación y casos de prueba | `972d896`, `c49253e`, `6b5c73a` |
+| #7 | `docs/informe-final` | Diseño UML, evidencias e informe | `bb6640a` |
+
+**Evolución por hito**
+
+| Hito | Qué se entregó | Evidencia en Git |
+|---|---|---|
+| Hito 1 | *(completar: qué se presentó en el hito 1)* | *(completar)* |
+| Hito 2 | *(completar: qué se presentó en el hito 2)* | *(completar)* |
+| Hito final | Análisis y diseño rehechos desde cero; sistema completo en 8 fases | Commits `4a9d7c3` a `v1.0`; PR #1 a #7 |
+
+### 4.5 Errores corregidos y decisiones técnicas
+
+| N.º | Error encontrado | Cómo se detectó | Causa y solución | Commit |
+|---|---|---|---|---|
+| 1 | En la receta, el error de una fila incompleta podía aparecer en otra fila. | Al probar el formulario de recetas con filas vacías entre filas llenas (CP-13). | Al quitar las filas vacías, `->values()` renumeraba las filas. Se quitó `->values()` para conservar el número original de cada fila. | `726ff8c` |
+| 2 | El botón «Volver» de la receta llevaba a una página equivocada. | Al recorrer en el navegador la emisión de una receta. | Usaba `url()->previous()`, que depende de la última página visitada (justo después de emitirla, era el formulario de la receta). Ahora el veterinario vuelve a la consulta y el dueño a la ficha de su mascota. | `726ff8c` |
+| 3 | La validación de horario de las citas comparaba con la hora UTC y no con la de Perú. | Al programar la regla RN-03 (citas solo en fechas y horas futuras). | Laravel usa UTC por defecto, 5 horas adelante de Perú, así que una cita válida de hoy podía rechazarse como pasada. Se configuró `timezone` en `America/Lima` en `config/app.php`. | `615c7a1` |
+| 4 | En un celular de 360 px las tablas se salían de la pantalla. | Prueba con la vista de celular del navegador (CP-26). | Las tablas eran más anchas que la pantalla. Se envolvieron en `.table-responsive` de Bootstrap. | `c49253e` |
+| 5 | Laravel no se conectaba a MySQL. | Al ejecutar los comandos de Laravel que usan la base de datos. | Laragon estaba abierto pero el servicio de MySQL no había iniciado. Se solucionó con *Stop* y *Start All*, y se documentó en la guía de instalación. | Sin commit (configuración del entorno) |
+
+| N.º | Decisión técnica | Alternativa descartada | Razón |
+|---|---|---|---|
+| 1 | Login escrito a mano y Bootstrap 5 por CDN. | Laravel Breeze (Tailwind y npm). | Menos código generado, todo se puede explicar y el proyecto corre sin compilar con Node. |
+| 2 | Vacunas y desparasitaciones en una sola tabla `vacunas` con un campo `tipo`. | Dos tablas separadas. | Tienen los mismos datos; con una tabla, la regla de recordatorios (`Vacuna::scopeRecordatorios`) se escribe una sola vez. |
+| 3 | Pruebas automáticas con SQLite en memoria. | Probar sobre la base MySQL. | Las pruebas son rápidas, no necesitan MySQL encendido y no borran los datos de prueba. |
+| 4 | Recordatorios solo dentro del sistema. | Enviarlos por correo. | El correo requiere un servidor y una tarea programada en producción, fuera del alcance del curso. |
+| 5 | Las reglas de la agenda y de los recordatorios están en los modelos `Cita` y `Vacuna`. | Escribirlas en cada controlador. | Se usan en varios controladores; en el modelo no se repite código y se respeta MVC. |
+
+### 4.6 Bitácora consolidada
+
+| Semana | Lo realizado | Tiempo | Dificultades |
+|---|---|---|---|
+| *(completar)* | Hito 1 *(completar)* | *(h)* | *(completar)* |
+| *(completar)* | Hito 2 *(completar)* | *(h)* | *(completar)* |
+| 30/11/2026 | Análisis rehecho (RF, RNF, actores y reglas). Fases 2 a 7: login y roles, propietarios y mascotas, historial clínico y recetas, agenda, recordatorios, script SQL y pruebas. PR #1 a #6. | *(h)* | MySQL no iniciaba en Laragon; zona horaria de la agenda; errores de la receta en su fila. |
+| 30/11 a 04/12/2026 | Fase 8: diagramas UML, evidencias, informe en Word, etiqueta `v1.0` y video. | *(h)* | *(completar)* |
+
+### 4.7 Instalación y usuarios de prueba
+
+**Requisitos:** PHP 8.3, Composer, MySQL 8 (por ejemplo, con Laragon) y Git. No hace falta Node: los estilos se cargan con Bootstrap por CDN.
+
+**Pasos:**
+1. `git clone https://github.com/dcordovaalejandro-eng/Proyecto-de-hitos.git` y entrar a la carpeta.
+2. `composer install`
+3. Copiar `.env.example` a `.env` y ejecutar `php artisan key:generate`.
+4. Revisar en `.env` los datos de MySQL (`DB_DATABASE=clinica_veterinaria`, `DB_USERNAME=root`, sin contraseña en Laragon).
+5. Iniciar MySQL (Laragon → *Start All*) y crear la base de datos con las tablas y los datos de prueba: `php artisan migrate --seed` (si la base no existe, Laravel pregunta si quiere crearla).
+   - Alternativa: importar el script `mysql -u root < database/clinica_veterinaria.sql`.
+6. `php artisan serve` y abrir http://localhost:8000
+7. Pruebas automáticas: `php artisan test`
+
+**Usuarios de prueba** (contraseña de todos: `password`; son solo datos de prueba):
+
+| Tipo de usuario | Correo |
+|---|---|
+| Administrador/recepcionista | `admin@clinica.test` |
+| Veterinario | `veterinario@clinica.test`, `lparedes@clinica.test` |
+| Dueño de mascota | `dueno@clinica.test` (María López, mascotas Firulais y Misha) |
+
+Los propietarios Jorge Quispe (DNI 41236587) y Rosa Fernández (DNI 70125489) no tienen cuenta: pueden crearla en «Crear cuenta» con su DNI.
+
+### 4.8 Lecciones aprendidas
+- **Dificultades superadas:** las reglas de la agenda (horario, cruces y cancelación con 24 horas) tenían muchos casos; se resolvieron con métodos pequeños en el modelo `Cita` y una prueba por cada regla. La zona horaria y el arranque de MySQL fueron problemas del entorno, no del código.
+- **Aprendizajes:** separar la validación en clases `FormRequest` deja los controladores cortos; las pruebas automáticas permiten cambiar código sin miedo a romper lo anterior; trabajar por ramas y pull requests deja un historial claro de qué se hizo en cada fase.
+- **Mejoras futuras:** enviar los recordatorios por correo, permitir que el dueño reprograme una cita, reportes de atenciones por veterinario y subir archivos (análisis o radiografías) al historial.
 
 ## 5. Conclusiones
-*(Se completa al final.)*
+- **Logros:** se implementaron los 20 requerimientos funcionales del análisis reformulado. El sistema centraliza propietarios, mascotas, historial clínico, recetas, agenda y recordatorios, con acceso separado para el administrador, el veterinario y el dueño. Las reglas de negocio se verifican con 56 pruebas automáticas y 26 casos de prueba aprobados.
+- **Calidad:** el código sigue el patrón MVC de Laravel, las contraseñas se guardan cifradas, cada ruta verifica el rol del usuario y cada formulario valida los datos con mensajes en español. El proyecto se instala desde un clon nuevo con migraciones y datos de prueba, o con el script SQL.
+- **Pendiente:** no quedó ningún requerimiento sin implementar. Por decisión de alcance, los recordatorios no se envían por correo ni SMS, y no se incluyen facturación ni inventario.
+- **Mejoras futuras:** las indicadas en la sección 4.8.
