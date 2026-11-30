@@ -11,7 +11,7 @@ Las 8 fases están integradas en `main` (PR #1 a #7): sistema completo, 56 prueb
 
 ## Siguiente paso
 1. Abrir `docs/informe.docx` en Word, aceptar «actualizar campos» (índice) y revisar figuras y tablas.
-2. **Estudiante:** grabar el video (máx. 20 min; estructura en `docs/LP3_Hito_Final.md`, sección 6), subirlo como «no listado» y comprobar que abre en una ventana de incógnito.
+2. **Estudiante:** grabar el video siguiendo `docs/guion-video.md` (unos 18 min; grabar antes de las 18:00 por las citas de prueba), subirlo como «no listado» y comprobar que abre en una ventana de incógnito.
 3. Poner el enlace en la portada (fila «Video») de `docs/informe.md` y de `docs/informe.docx` (y, si se quiere, las horas en la bitácora, sección 4.6).
 4. Commit `docs: enlace al video`, PR de `docs/enlace-video`, integrarlo y crear la etiqueta: `git checkout main && git pull && git tag v1.0 && git push origin v1.0`.
 5. Entregar al docente: enlace al repositorio (público), el Word y el enlace al video.
@@ -104,3 +104,4 @@ Contraseña de todos: `password` (solo datos de prueba).
 - Informe corregido: no hubo hitos 1 y 2; evolución por fases y bitácora de una semana.
 - Word generado: `docs/informe.docx` (30 figuras, 21 tablas). PR #7 abierto.
 - PR #7 integrado en `main`. El video queda para el final; la etiqueta `v1.0` se crea después de poner su enlace en el Word.
+- Guion del video minuto a minuto en `docs/guion-video.md`.
