@@ -2,7 +2,9 @@
 
 namespace Database\Seeders;
 
+use App\Models\Cita;
 use App\Models\Mascota;
+use Carbon\Carbon;
 use App\Models\Propietario;
 use App\Models\User;
 use Illuminate\Database\Seeder;
@@ -48,7 +50,7 @@ class DatabaseSeeder extends Seeder
             'telefono' => '987654321',
             'direccion' => 'Av. Los Olivos 123, Lima',
         ]);
-        [$firulais] = $maria->mascotas()->createMany([
+        [$firulais, $misha] = $maria->mascotas()->createMany([
             ['nombre' => 'Firulais', 'especie' => 'perro', 'raza' => 'Labrador', 'sexo' => 'macho',
              'fecha_nacimiento' => '2021-03-15', 'peso' => 28.5, 'color' => 'Dorado'],
             ['nombre' => 'Misha', 'especie' => 'gato', 'raza' => 'Siamés', 'sexo' => 'hembra',
@@ -81,6 +83,44 @@ class DatabaseSeeder extends Seeder
 
         // Historial clínico de ejemplo
         $this->crearHistorial($firulais, $carlos, $rocky, $lucia);
+
+        // Agenda de ejemplo
+        $this->crearCitas($firulais, $misha, $rocky, $carlos, $lucia);
+    }
+
+    /** Citas en distintos estados, en días hábiles a partir de hoy. */
+    private function crearCitas(Mascota $firulais, Mascota $misha, Mascota $rocky, User $carlos, User $lucia): void
+    {
+        $hoy = $this->diaHabil(today());
+        $manana = $this->diaHabil($hoy->copy()->addDay());
+        $pasado = $this->diaHabil($manana->copy()->addDay());
+
+        $citas = [
+            // Agenda del Dr. Ramírez: dos consultas hoy y una cirugía mañana (confirmadas)
+            [$firulais, $carlos, Cita::TIPO_CONSULTA, $hoy->copy()->setTime(18, 0), 'Control de otitis', Cita::CONFIRMADA],
+            [$rocky, $carlos, Cita::TIPO_CONSULTA, $hoy->copy()->setTime(18, 30), 'Control de gastritis', Cita::CONFIRMADA],
+            [$rocky, $carlos, Cita::TIPO_CIRUGIA, $manana->copy()->setTime(10, 0), 'Extracción de quiste en el lomo', Cita::CONFIRMADA],
+            // Solicitud de la dueña María, pendiente de confirmar
+            [$misha, $lucia, Cita::TIPO_CONSULTA, $pasado->copy()->setTime(11, 0), 'Vacuna triple felina', Cita::PENDIENTE],
+        ];
+
+        foreach ($citas as [$mascota, $veterinario, $tipo, $inicio, $motivo, $estado]) {
+            Cita::create([
+                'mascota_id' => $mascota->id,
+                'veterinario_id' => $veterinario->id,
+                'tipo' => $tipo,
+                'inicio' => $inicio,
+                'fin' => Cita::calcularFin($inicio, $tipo),
+                'motivo' => $motivo,
+                'estado' => $estado,
+            ]);
+        }
+    }
+
+    /** Si la fecha cae domingo, la pasa al lunes (la clínica atiende de lunes a sábado). */
+    private function diaHabil(Carbon $fecha): Carbon
+    {
+        return $fecha->isSunday() ? $fecha->copy()->addDay() : $fecha->copy();
     }
 
     /** Consultas con tratamientos y recetas para mostrar el historial clínico. */
