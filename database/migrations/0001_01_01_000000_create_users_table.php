@@ -17,6 +17,10 @@ return new class extends Migration
             $table->string('email')->unique();
             $table->timestamp('email_verified_at')->nullable();
             $table->string('password');
+            // Tipo de usuario: admin, veterinario o dueno.
+            $table->string('rol', 20)->default('dueno');
+            // Un usuario desactivado no puede iniciar sesión.
+            $table->boolean('activo')->default(true);
             $table->rememberToken();
             $table->timestamps();
         });
