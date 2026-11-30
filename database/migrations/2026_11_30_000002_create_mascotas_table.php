@@ -6,7 +6,7 @@ use Illuminate\Support\Facades\Schema;
 
 /**
  * Tabla de mascotas (pacientes de la clínica).
- * RN-01: cada mascota pertenece a un único propietario.
+ * Cada mascota pertenece a un único propietario.
  */
 return new class extends Migration
 {

@@ -10,7 +10,7 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 
 /**
- * Mascota (paciente) de la clínica. Pertenece a un único propietario (RN-01).
+ * Mascota (paciente) de la clínica. Pertenece a un único propietario.
  */
 #[Fillable(['propietario_id', 'nombre', 'especie', 'raza', 'sexo', 'fecha_nacimiento', 'peso', 'color'])]
 class Mascota extends Model
@@ -59,7 +59,7 @@ class Mascota extends Model
         return $this->hasMany(Vacuna::class)->orderByDesc('fecha_aplicacion');
     }
 
-    /** Recordatorios de vacunas y desparasitaciones próximas o vencidas (RN-09). */
+    /** Recordatorios de vacunas y desparasitaciones próximas o vencidas. */
     public function recordatorios(): HasMany
     {
         return $this->hasMany(Vacuna::class)->recordatorios();

@@ -8,8 +8,8 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 
 /**
- * Receta digital emitida en una consulta (RF-10).
- * RN-08: una receta emitida no se modifica; si hay un error se emite una nueva.
+ * Receta digital emitida en una consulta.
+ * Una receta emitida no se modifica; si hay un error se emite una nueva.
  * Por eso no existen rutas ni métodos para editarla.
  */
 #[Fillable(['consulta_id', 'indicaciones'])]

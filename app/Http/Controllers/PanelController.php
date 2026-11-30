@@ -12,7 +12,7 @@ use Illuminate\Http\Request;
 use Illuminate\View\View;
 
 /**
- * Panel de inicio: cada tipo de usuario ve su propio resumen (RF-20).
+ * Panel de inicio: cada tipo de usuario ve su propio resumen.
  */
 class PanelController extends Controller
 {
@@ -30,7 +30,7 @@ class PanelController extends Controller
                 'totalRecordatorios' => Vacuna::recordatorios()->count(),
             ]),
             User::ROL_VETERINARIO => view('panel.veterinario', [
-                // Agenda de hoy (RF-15)
+                // Agenda de hoy
                 'citas' => Cita::with('mascota.propietario', 'consulta')
                     ->where('veterinario_id', $usuario->id)
                     ->whereIn('estado', [Cita::CONFIRMADA, Cita::ATENDIDA])
@@ -43,12 +43,12 @@ class PanelController extends Controller
                     ->limit(5)
                     ->get(),
             ]),
-            // El dueño ve solo sus mascotas (RN-10)
+            // El dueño ve solo sus mascotas
             default => $this->panelDueno($usuario),
         };
     }
 
-    /** Panel del dueño: sus mascotas, sus próximas citas y sus recordatorios (solo los suyos, RN-10). */
+    /** Panel del dueño: sus mascotas, sus próximas citas y sus recordatorios (solo los suyos). */
     private function panelDueno(User $usuario): View
     {
         $mascotas = $usuario->propietario?->mascotas ?? collect();
@@ -60,7 +60,7 @@ class PanelController extends Controller
             ->orderBy('inicio')
             ->get();
 
-        // Recordatorios de vacunas y desparasitaciones de sus mascotas (RF-18)
+        // Recordatorios de vacunas y desparasitaciones de sus mascotas
         $recordatorios = Vacuna::recordatorios()
             ->with('mascota')
             ->whereIn('mascota_id', $mascotas->pluck('id'))

@@ -5,7 +5,7 @@ namespace App\Http\Requests;
 use Illuminate\Foundation\Http\FormRequest;
 
 /**
- * Reglas de validación del registro de una consulta (RF-07).
+ * Reglas de validación del registro de una consulta.
  */
 class ConsultaRequest extends FormRequest
 {
@@ -21,7 +21,7 @@ class ConsultaRequest extends FormRequest
             'peso' => ['nullable', 'numeric', 'min:0.01', 'max:999'],
             'diagnostico' => ['required', 'string', 'max:2000'],
             'observaciones' => ['nullable', 'string', 'max:2000'],
-            // Cita de la agenda que se está atendiendo (opcional, RF-16)
+            // Cita de la agenda que se está atendiendo (opcional)
             'cita_id' => ['nullable', 'integer'],
         ];
     }

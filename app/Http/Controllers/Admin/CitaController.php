@@ -12,8 +12,8 @@ use Illuminate\Http\Request;
 use Illuminate\View\View;
 
 /**
- * Agenda de la clínica para el administrador: agendar citas (RF-12) y
- * confirmar, rechazar o cancelar (RF-14).
+ * Agenda de la clínica para el administrador: agendar citas y
+ * confirmar, rechazar o cancelar.
  */
 class CitaController extends Controller
 {
@@ -47,7 +47,7 @@ class CitaController extends Controller
         ]);
     }
 
-    /** Guarda la cita. Las que agenda el administrador nacen confirmadas (RN-05). */
+    /** Guarda la cita. Las que agenda el administrador nacen confirmadas. */
     public function store(CitaRequest $request): RedirectResponse
     {
         Cita::create($request->datosCita() + ['estado' => Cita::CONFIRMADA]);

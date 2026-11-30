@@ -21,7 +21,7 @@
                     <td>{{ $vacuna->producto }}</td>
                     <td>{{ $vacuna->proxima_dosis?->format('d/m/Y') ?? '—' }}</td>
                     <td>
-                        {{-- Solo la última dosis de cada producto puede generar un recordatorio (RN-09) --}}
+                        {{-- Solo la última dosis de cada producto puede generar un recordatorio --}}
                         @if ($mascota->recordatorios->contains('id', $vacuna->id))
                             @include('recordatorios._estado', ['vacuna' => $vacuna])
                         @elseif ($vacuna->proxima_dosis)

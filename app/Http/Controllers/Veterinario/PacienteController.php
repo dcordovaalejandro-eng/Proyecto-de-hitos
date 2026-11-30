@@ -8,7 +8,7 @@ use Illuminate\Http\Request;
 use Illuminate\View\View;
 
 /**
- * El veterinario busca pacientes y consulta su historial clínico (RF-08).
+ * El veterinario busca pacientes y consulta su historial clínico.
  */
 class PacienteController extends Controller
 {

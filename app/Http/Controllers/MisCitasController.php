@@ -10,8 +10,8 @@ use Illuminate\Http\Request;
 use Illuminate\View\View;
 
 /**
- * Citas del dueño: ver sus citas, solicitar un turno (RF-13) y cancelar (RN-06).
- * Un dueño solo ve y cancela las citas de sus propias mascotas (RN-10).
+ * Citas del dueño: ver sus citas, solicitar un turno y cancelar.
+ * Un dueño solo ve y cancela las citas de sus propias mascotas.
  */
 class MisCitasController extends Controller
 {
@@ -37,7 +37,7 @@ class MisCitasController extends Controller
         ]);
     }
 
-    /** Guarda la solicitud. Las que pide el dueño nacen pendientes (RN-05). */
+    /** Guarda la solicitud. Las que pide el dueño nacen pendientes. */
     public function store(CitaRequest $request): RedirectResponse
     {
         Cita::create($request->datosCita() + ['estado' => Cita::PENDIENTE]);
@@ -46,7 +46,7 @@ class MisCitasController extends Controller
             ->with('exito', 'Solicitud enviada. La clínica la confirmará en breve.');
     }
 
-    /** Cancela una cita del dueño, si lo permite RN-06. */
+    /** Cancela una cita del dueño, si todavía se puede. */
     public function cancelar(Request $request, Cita $cita): RedirectResponse
     {
         abort_unless(in_array($cita->mascota_id, $this->idsDeMisMascotas($request)), 403);

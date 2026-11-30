@@ -17,16 +17,16 @@ return new class extends Migration
             $table->foreignId('veterinario_id')->constrained('users')->restrictOnDelete();
             $table->string('tipo', 20);       // consulta o cirugia
             $table->dateTime('inicio');
-            $table->dateTime('fin');          // se calcula con la duración del tipo (RN-04)
+            $table->dateTime('fin');          // se calcula con la duración del tipo
             $table->string('motivo', 200);
-            $table->string('estado', 20);     // pendiente, confirmada, atendida, rechazada o cancelada (RN-05)
+            $table->string('estado', 20);     // pendiente, confirmada, atendida, rechazada o cancelada
             $table->timestamps();
 
             // Para buscar rápido las citas de un veterinario en un día
             $table->index(['veterinario_id', 'inicio']);
         });
 
-        // Una consulta puede venir de una cita (RF-16)
+        // Una consulta puede venir de una cita
         Schema::table('consultas', function (Blueprint $table) {
             $table->foreignId('cita_id')->nullable()->after('veterinario_id')->constrained('citas')->nullOnDelete();
         });

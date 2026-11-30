@@ -31,7 +31,7 @@
                     <td>{{ $cita->motivo }}</td>
                     <td><span class="badge bg-{{ $cita->colorEstado() }}">{{ $cita->nombreEstado() }}</span></td>
                     <td class="text-end">
-                        {{-- RN-06: solo se muestra el botón si la cita se puede cancelar --}}
+                        {{-- solo se muestra el botón si la cita se puede cancelar --}}
                         @if ($cita->puedeCancelarDueno())
                             <form method="POST" action="{{ route('mis-citas.cancelar', $cita) }}"
                                   onsubmit="return confirm('¿Cancelar esta cita?')">

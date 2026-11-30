@@ -5,7 +5,7 @@ namespace App\Http\Requests;
 use Illuminate\Foundation\Http\FormRequest;
 
 /**
- * Reglas de validación de un tratamiento administrado (RF-09).
+ * Reglas de validación de un tratamiento administrado.
  */
 class TratamientoRequest extends FormRequest
 {

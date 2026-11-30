@@ -8,8 +8,8 @@ use Illuminate\Http\Request;
 use Illuminate\View\View;
 
 /**
- * Vista imprimible de una receta (RF-10 y RF-11).
- * La ve el veterinario y el dueño de la mascota, pero un dueño solo las de sus mascotas (RN-10).
+ * Vista imprimible de una receta.
+ * La ve el veterinario y el dueño de la mascota, pero un dueño solo las de sus mascotas.
  */
 class VerRecetaController extends Controller
 {

@@ -8,7 +8,7 @@ use App\Models\Consulta;
 use Illuminate\Http\RedirectResponse;
 
 /**
- * Registro de vacunas y desparasitaciones aplicadas en una consulta (RF-17).
+ * Registro de vacunas y desparasitaciones aplicadas en una consulta.
  */
 class VacunaController extends Controller
 {

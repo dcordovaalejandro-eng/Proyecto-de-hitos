@@ -7,7 +7,7 @@ use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 
 /**
- * Tratamiento administrado a la mascota durante una consulta (RF-09).
+ * Tratamiento administrado a la mascota durante una consulta.
  */
 #[Fillable(['consulta_id', 'descripcion', 'dosis', 'fecha'])]
 class Tratamiento extends Model

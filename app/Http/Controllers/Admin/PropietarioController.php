@@ -10,7 +10,7 @@ use Illuminate\Http\Request;
 use Illuminate\View\View;
 
 /**
- * Registro, edición, búsqueda y listado de propietarios (RF-04).
+ * Registro, edición, búsqueda y listado de propietarios.
  * Solo accede el administrador.
  */
 class PropietarioController extends Controller

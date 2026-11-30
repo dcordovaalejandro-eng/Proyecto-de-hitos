@@ -11,7 +11,7 @@ use Illuminate\Support\Facades\DB;
 use Illuminate\View\View;
 
 /**
- * Registro público de un dueño de mascota (RF-02).
+ * Registro público de un dueño de mascota.
  * Crea la cuenta de usuario con rol "dueno" y su ficha de propietario.
  */
 class RegistroController extends Controller

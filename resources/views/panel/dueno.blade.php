@@ -3,7 +3,7 @@
 @section('titulo', 'Panel')
 
 @section('contenido')
-{{-- Recordatorios de vacunas y desparasitaciones (RF-18) --}}
+{{-- Recordatorios de vacunas y desparasitaciones --}}
 @if ($recordatorios->isNotEmpty())
     <div class="card border-warning shadow-sm mb-4">
         <div class="card-header bg-warning-subtle"><strong>Recordatorios de vacunación y desparasitación</strong></div>

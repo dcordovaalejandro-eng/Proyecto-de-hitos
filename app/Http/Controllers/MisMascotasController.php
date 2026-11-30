@@ -7,8 +7,8 @@ use Illuminate\Http\Request;
 use Illuminate\View\View;
 
 /**
- * El dueño consulta sus mascotas (RF-06) y su historial clínico (RF-11).
- * RN-10: un dueño solo ve la información de sus propias mascotas.
+ * El dueño consulta sus mascotas y su historial clínico.
+ * Un dueño solo ve la información de sus propias mascotas.
  */
 class MisMascotasController extends Controller
 {
@@ -29,7 +29,7 @@ class MisMascotasController extends Controller
         // Si la mascota es de otro propietario se responde 403 (acceso denegado)
         abort_unless($propietario && $mascota->propietario_id === $propietario->id, 403);
 
-        // Historial clínico de la mascota para el dueño (RF-11)
+        // Historial clínico de la mascota para el dueño
         $mascota->load('consultas.veterinario', 'consultas.tratamientos', 'consultas.recetas.medicamentos',
             'consultas.vacunas', 'vacunas', 'recordatorios');
 

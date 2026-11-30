@@ -5,8 +5,8 @@ use Illuminate\Database\Schema\Blueprint;
 use Illuminate\Support\Facades\Schema;
 
 /**
- * Tabla de vacunas y desparasitaciones aplicadas (RF-17).
- * Con la fecha de la próxima dosis se calculan los recordatorios (RN-09).
+ * Tabla de vacunas y desparasitaciones aplicadas.
+ * Con la fecha de la próxima dosis se calculan los recordatorios.
  */
 return new class extends Migration
 {

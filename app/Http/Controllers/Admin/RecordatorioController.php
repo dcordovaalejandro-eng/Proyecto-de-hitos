@@ -8,7 +8,7 @@ use Illuminate\Http\Request;
 use Illuminate\View\View;
 
 /**
- * Lista de recordatorios próximos y vencidos de todos los pacientes (RF-19),
+ * Lista de recordatorios próximos y vencidos de todos los pacientes,
  * para que la recepción llame a los dueños.
  */
 class RecordatorioController extends Controller

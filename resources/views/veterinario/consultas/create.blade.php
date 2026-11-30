@@ -12,7 +12,7 @@
         <form method="POST" action="{{ route('consultas.store', $mascota) }}" novalidate>
             @csrf
 
-            {{-- Si se atiende una cita de la agenda, se envía su id (RF-16) --}}
+            {{-- Si se atiende una cita de la agenda, se envía su id --}}
             @if ($cita)
                 <input type="hidden" name="cita_id" value="{{ $cita->id }}">
                 <div class="alert alert-info">

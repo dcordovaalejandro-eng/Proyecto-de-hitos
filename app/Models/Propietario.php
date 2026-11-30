@@ -38,7 +38,7 @@ class Propietario extends Model
         return "{$this->nombres} {$this->apellidos}";
     }
 
-    /** Filtra por DNI o por nombres/apellidos (búsqueda de RF-04). */
+    /** Filtra por DNI o por nombres/apellidos, para el buscador. */
     public function scopeBuscar(Builder $consulta, string $texto): void
     {
         $consulta->where(function ($q) use ($texto) {

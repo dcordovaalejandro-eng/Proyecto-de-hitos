@@ -10,7 +10,7 @@ use Illuminate\Http\RedirectResponse;
 use Illuminate\View\View;
 
 /**
- * Registro y edición de las mascotas de un propietario (RF-05).
+ * Registro y edición de las mascotas de un propietario.
  * Solo accede el administrador.
  */
 class MascotaController extends Controller
@@ -24,7 +24,7 @@ class MascotaController extends Controller
         ]);
     }
 
-    /** Guarda la mascota ligada a su propietario (RN-01). */
+    /** Guarda la mascota ligada a su propietario. */
     public function store(MascotaRequest $request, Propietario $propietario): RedirectResponse
     {
         $propietario->mascotas()->create($request->validated());

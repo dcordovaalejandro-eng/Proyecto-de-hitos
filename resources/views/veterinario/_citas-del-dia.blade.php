@@ -23,7 +23,7 @@
                     <td><span class="badge bg-{{ $cita->colorEstado() }}">{{ $cita->nombreEstado() }}</span></td>
                     <td class="text-end text-nowrap">
                         <a href="{{ route('pacientes.show', $cita->mascota) }}" class="btn btn-sm btn-outline-success">Historial</a>
-                        {{-- RF-16: al registrar la consulta, la cita pasa a "atendida" --}}
+                        {{-- al registrar la consulta, la cita pasa a "atendida" --}}
                         @if ($cita->estado === \App\Models\Cita::CONFIRMADA)
                             <a href="{{ route('consultas.create', ['mascota' => $cita->mascota, 'cita' => $cita->id]) }}"
                                class="btn btn-sm btn-success">Atender</a>

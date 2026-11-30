@@ -8,7 +8,7 @@ use App\Models\Consulta;
 use Illuminate\Http\RedirectResponse;
 
 /**
- * Registro de los tratamientos administrados en una consulta (RF-09).
+ * Registro de los tratamientos administrados en una consulta.
  */
 class TratamientoController extends Controller
 {

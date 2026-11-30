@@ -6,13 +6,13 @@ use Illuminate\Support\Facades\Schema;
 
 /**
  * Tablas del historial clínico: consultas, tratamientos y recetas.
- * Solo el veterinario registra esta información (RN-07).
+ * Solo el veterinario registra esta información.
  */
 return new class extends Migration
 {
     public function up(): void
     {
-        // Consulta: cada atención de una mascota (RF-07)
+        // Consulta: cada atención de una mascota
         Schema::create('consultas', function (Blueprint $table) {
             $table->id();
             $table->foreignId('mascota_id')->constrained('mascotas')->restrictOnDelete();
@@ -25,7 +25,7 @@ return new class extends Migration
             $table->timestamps();
         });
 
-        // Tratamientos administrados en una consulta (RF-09)
+        // Tratamientos administrados en una consulta
         Schema::create('tratamientos', function (Blueprint $table) {
             $table->id();
             $table->foreignId('consulta_id')->constrained('consultas')->cascadeOnDelete();
@@ -35,7 +35,7 @@ return new class extends Migration
             $table->timestamps();
         });
 
-        // Receta digital emitida en una consulta (RF-10). No se modifica (RN-08).
+        // Receta digital emitida en una consulta. No se modifica.
         Schema::create('recetas', function (Blueprint $table) {
             $table->id();
             $table->foreignId('consulta_id')->constrained('consultas')->cascadeOnDelete();
