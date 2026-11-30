@@ -1,5 +1,5 @@
 {{-- Tabla con las citas de un día del veterinario. Recibe $citas. --}}
-<div class="card shadow-sm">
+<div class="card shadow-sm table-responsive">
     <table class="table table-hover mb-0 align-middle">
         <thead class="table-light">
             <tr>

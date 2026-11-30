@@ -32,7 +32,7 @@
     <a href="{{ route('mascotas.create', $propietario) }}" class="btn btn-success btn-sm">+ Agregar mascota</a>
 </div>
 
-<div class="card shadow-sm">
+<div class="card shadow-sm table-responsive">
     <table class="table table-hover mb-0 align-middle">
         <thead class="table-light">
             <tr>

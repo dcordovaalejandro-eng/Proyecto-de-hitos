@@ -19,6 +19,7 @@
             @csrf
 
             {{-- Filas de medicamentos: se llenan las necesarias y las vacías se ignoran --}}
+            <div class="table-responsive">
             <table class="table align-middle">
                 <thead>
                     <tr><th>Medicamento</th><th>Dosis</th><th>Frecuencia</th><th>Duración</th></tr>
@@ -39,6 +40,7 @@
                     @endfor
                 </tbody>
             </table>
+            </div>
 
             <div class="mb-3">
                 <label for="indicaciones" class="form-label">Indicaciones <span class="text-muted">(opcional)</span></label>

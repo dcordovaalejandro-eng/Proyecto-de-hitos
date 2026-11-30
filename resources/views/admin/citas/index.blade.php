@@ -37,7 +37,7 @@
     <p class="text-muted small">Se muestran las citas desde hoy. Elija un día para ver también días pasados.</p>
 @endunless
 
-<div class="card shadow-sm">
+<div class="card shadow-sm table-responsive">
     <table class="table table-hover mb-0 align-middle">
         <thead class="table-light">
             <tr>
