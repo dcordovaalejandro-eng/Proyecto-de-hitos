@@ -7,6 +7,7 @@ use Illuminate\Database\Eloquent\Attributes\Fillable;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
+use Illuminate\Database\Eloquent\Relations\HasMany;
 
 /**
  * Mascota (paciente) de la clínica. Pertenece a un único propietario (RN-01).
@@ -44,6 +45,12 @@ class Mascota extends Model
     public function propietario(): BelongsTo
     {
         return $this->belongsTo(Propietario::class);
+    }
+
+    /** Consultas de la mascota, de la más reciente a la más antigua (historial clínico). */
+    public function consultas(): HasMany
+    {
+        return $this->hasMany(Consulta::class)->orderByDesc('fecha');
     }
 
     /** Nombre legible de la especie, por ejemplo "Perro". */

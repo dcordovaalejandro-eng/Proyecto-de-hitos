@@ -2,6 +2,7 @@
 
 namespace Database\Seeders;
 
+use App\Models\Mascota;
 use App\Models\Propietario;
 use App\Models\User;
 use Illuminate\Database\Seeder;
@@ -22,12 +23,12 @@ class DatabaseSeeder extends Seeder
         ]);
 
         // Veterinarios
-        User::factory()->create([
+        $carlos = User::factory()->create([
             'name' => 'Dr. Carlos Ramírez',
             'email' => 'veterinario@clinica.test',
             'rol' => User::ROL_VETERINARIO,
         ]);
-        User::factory()->create([
+        $lucia = User::factory()->create([
             'name' => 'Dra. Lucía Paredes',
             'email' => 'lparedes@clinica.test',
             'rol' => User::ROL_VETERINARIO,
@@ -47,7 +48,7 @@ class DatabaseSeeder extends Seeder
             'telefono' => '987654321',
             'direccion' => 'Av. Los Olivos 123, Lima',
         ]);
-        $maria->mascotas()->createMany([
+        [$firulais] = $maria->mascotas()->createMany([
             ['nombre' => 'Firulais', 'especie' => 'perro', 'raza' => 'Labrador', 'sexo' => 'macho',
              'fecha_nacimiento' => '2021-03-15', 'peso' => 28.5, 'color' => 'Dorado'],
             ['nombre' => 'Misha', 'especie' => 'gato', 'raza' => 'Siamés', 'sexo' => 'hembra',
@@ -62,7 +63,7 @@ class DatabaseSeeder extends Seeder
             'telefono' => '956321478',
             'direccion' => 'Jr. Huancavelica 456, Lima',
         ]);
-        $jorge->mascotas()->create([
+        $rocky = $jorge->mascotas()->create([
             'nombre' => 'Rocky', 'especie' => 'perro', 'raza' => 'Bulldog', 'sexo' => 'macho',
             'fecha_nacimiento' => '2019-11-20', 'peso' => 22.0, 'color' => 'Blanco con manchas',
         ]);
@@ -76,6 +77,56 @@ class DatabaseSeeder extends Seeder
         $rosa->mascotas()->create([
             'nombre' => 'Kiwi', 'especie' => 'ave', 'raza' => 'Periquito', 'sexo' => 'hembra',
             'fecha_nacimiento' => '2024-01-10', 'peso' => 0.05, 'color' => 'Verde',
+        ]);
+
+        // Historial clínico de ejemplo
+        $this->crearHistorial($firulais, $carlos, $rocky, $lucia);
+    }
+
+    /** Consultas con tratamientos y recetas para mostrar el historial clínico. */
+    private function crearHistorial(Mascota $firulais, User $carlos, Mascota $rocky, User $lucia): void
+    {
+        // Firulais: control con vacuna aplicada
+        $control = $firulais->consultas()->create([
+            'veterinario_id' => $carlos->id,
+            'fecha' => now()->subMonths(4)->setTime(10, 0),
+            'motivo' => 'Control anual',
+            'peso' => 27.8,
+            'diagnostico' => 'Paciente sano, buena condición corporal.',
+            'observaciones' => 'Se recomienda control en 6 meses.',
+        ]);
+        $control->tratamientos()->create([
+            'descripcion' => 'Limpieza de oídos', 'dosis' => null, 'fecha' => $control->fecha->toDateString(),
+        ]);
+
+        // Firulais: otitis con tratamiento y receta
+        $otitis = $firulais->consultas()->create([
+            'veterinario_id' => $carlos->id,
+            'fecha' => now()->subDays(10)->setTime(16, 30),
+            'motivo' => 'Se rasca la oreja derecha',
+            'peso' => 28.5,
+            'diagnostico' => 'Otitis externa bacteriana en oído derecho.',
+            'observaciones' => null,
+        ]);
+        $otitis->tratamientos()->create([
+            'descripcion' => 'Limpieza ótica con solución antiséptica', 'dosis' => '5 ml', 'fecha' => $otitis->fecha->toDateString(),
+        ]);
+        $receta = $otitis->recetas()->create([
+            'indicaciones' => 'Limpiar el oído antes de aplicar las gotas. Volver a control en 10 días.',
+        ]);
+        $receta->medicamentos()->createMany([
+            ['medicamento' => 'Otomax gotas óticas', 'dosis' => '4 gotas', 'frecuencia' => 'cada 12 horas', 'duracion' => '7 días'],
+            ['medicamento' => 'Meloxicam 1,5 mg/ml', 'dosis' => '1,5 ml', 'frecuencia' => 'cada 24 horas', 'duracion' => '3 días'],
+        ]);
+
+        // Rocky: consulta por vómitos
+        $rocky->consultas()->create([
+            'veterinario_id' => $lucia->id,
+            'fecha' => now()->subDays(3)->setTime(9, 15),
+            'motivo' => 'Vómitos desde ayer',
+            'peso' => 22.0,
+            'diagnostico' => 'Gastritis leve por cambio de alimento.',
+            'observaciones' => 'Dieta blanda por 3 días.',
         ]);
     }
 }

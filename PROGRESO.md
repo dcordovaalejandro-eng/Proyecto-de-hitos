@@ -1,18 +1,19 @@
 # Progreso
 
 ## Estado actual
-Fases 1, 2 y 3 terminadas. La fase 3 (propietarios y mascotas) está en la rama `feat/propietarios-mascotas` con su PR abierto, pendiente de integrar en `main`. 26 pruebas en verde y verificado en el navegador.
+Fases 1 a 4 terminadas. Las fases 1 a 3 están en `main` (PR #1 y #2). La fase 4 (historial clínico) está en la rama `feat/historial-clinico` con su PR abierto, pendiente de integrar. 36 pruebas en verde y verificado en el navegador.
 
 **Entrega: 04/12/2026.**
 
 ## Siguiente paso
-1. Integrar el PR de la fase 3 en `main` (desde GitHub) y hacer `git checkout main && git pull`.
-2. **Fase 4** en la rama `feat/historial-clinico` (crearla desde `main`):
-   - Migraciones y modelos `Consulta` (mascota, veterinario, fecha, motivo, peso, diagnóstico, observaciones), `Tratamiento` (consulta, descripción, dosis, fecha), `Receta` + `RecetaDetalle` (medicamento, dosis, frecuencia, duración; indicaciones).
-   - RF-07/RF-09/RF-10: el veterinario registra consulta, tratamientos y receta (RN-07: solo el veterinario; RN-08: la receta no se edita).
-   - RF-08: el veterinario busca una mascota y ve su historial ordenado por fecha; RF-10: vista imprimible de la receta.
-   - RF-11: el dueño ve historial y recetas de sus mascotas (reutilizar `mis-mascotas/{mascota}`, RN-10).
-   - Seeder con consultas de ejemplo, pruebas, navegador, PR y estados en `docs/informe.md`.
+1. Integrar el PR de la fase 4 en `main` y hacer `git checkout main && git pull`.
+2. **Fase 5** en la rama `feat/agenda` (crearla desde `main`):
+   - Migración y modelo `Cita` (mascota, veterinario, tipo consulta/cirugía, fecha y hora de inicio, motivo, estado) y columna `cita_id` opcional en `consultas`.
+   - RF-12: el admin agenda citas, que nacen «confirmadas»; RF-13: el dueño solicita turno para una de sus mascotas, que nace «pendiente» (RN-05).
+   - RN-03: solo fechas futuras, lunes a sábado de 08:00 a 20:00. RN-04: consulta 30 min, cirugía 2 h, sin cruces para el mismo veterinario.
+   - RF-14: el admin confirma, rechaza o cancela; RN-06: el dueño cancela si está pendiente, o si está confirmada con 24 h o más de anticipación.
+   - RF-15: agenda del veterinario filtrada por día (en su panel); RF-16: al registrar la consulta de una cita confirmada, la cita pasa a «atendida».
+   - Seeder, pruebas, navegador, PR y estados en `docs/informe.md`.
 
 ## Plan por fases
 Cada fase de código se trabaja en su rama y se integra en `main` con pull request.
@@ -21,8 +22,8 @@ Cada fase de código se trabaja en su rama y se integra en `main` con pull reque
 |---|---|---|---|
 | 1 | Análisis: RF, RNF, actores y reglas de negocio en `docs/informe.md` | `main` (docs) | Hecha |
 | 2 | Proyecto Laravel base, conexión MySQL, login y roles | `feat/base-auth` | Hecha (PR #1) |
-| 3 | Propietarios y mascotas (CRUD) | `feat/propietarios-mascotas` | Hecha (PR abierto) |
-| 4 | Historial clínico, tratamientos y recetas digitales | `feat/historial-clinico` | Pendiente |
+| 3 | Propietarios y mascotas (CRUD) | `feat/propietarios-mascotas` | Hecha (PR #2) |
+| 4 | Historial clínico, tratamientos y recetas digitales | `feat/historial-clinico` | Hecha (PR abierto) |
 | 5 | Agenda de consultas y cirugías; el dueño solicita turnos | `feat/agenda` | Pendiente |
 | 6 | Recordatorios de vacunación y desparasitación (dentro del sistema) | `feat/recordatorios` | Pendiente |
 | 7 | Seeders, script SQL, pruebas (mínimo 12 casos) | `feat/pruebas` | Pendiente |
@@ -40,6 +41,9 @@ Cada fase de código se trabaja en su rama y se integra en `main` con pull reque
 - 2026-11-30: las pruebas automáticas (PHPUnit) usan SQLite en memoria; la aplicación usa MySQL.
 - 2026-11-30: si un dueño se registra con un DNI que la recepción ya cargó sin cuenta, se liga esa ficha (y sus mascotas) a la nueva cuenta; si el DNI ya tiene cuenta, se rechaza.
 - 2026-11-30: los propietarios y mascotas no se eliminan (RF-04/RF-05 solo piden registrar y editar); la BD impide borrar un propietario con mascotas.
+- 2026-11-30: la consulta se registra con la fecha y hora del momento y a nombre del veterinario que inició sesión; si se mide el peso, también se actualiza en la ficha de la mascota.
+- 2026-11-30: la receta tiene 5 filas de medicamentos y las vacías se ignoran (sin JavaScript). Para cumplir RN-08 no hay ruta para editar recetas; para corregir una se emite otra.
+- 2026-11-30: el veterinario ve el historial de cualquier mascota; el administrador no ve el historial clínico (RN-07 y la matriz de permisos).
 
 ## Datos para la portada
 - Estudiante: David Cordova Alejandro
@@ -57,7 +61,7 @@ Contraseña de todos: `password` (solo datos de prueba).
 
 ## Cómo ejecutar
 1. Iniciar Laragon (*Start All*) para tener MySQL.
-   - Si Laragon no está abierto, MySQL también se puede iniciar con `C:/laragon/bin/mysql/mysql-8.4.3-winx64/bin/mysqld.exe --datadir=C:/laragon/data/mysql-8.4`.
+   - Si Laragon está abierto pero MySQL no responde (en el administrador de tareas no hay `mysqld.exe`), pulsar *Stop* y luego *Start All*. Si Laragon no está abierto, MySQL también se puede iniciar con `C:/laragon/bin/mysql/mysql-8.4.3-winx64/bin/mysqld.exe --datadir=C:/laragon/data/mysql-8.4`.
    - `gh` (GitHub CLI) ya está autenticado: los PR se crean con `gh pr create`.
 2. `php artisan migrate:fresh --seed` (crea las tablas y los datos de prueba en `clinica_veterinaria`).
 3. `php artisan serve` y abrir http://localhost:8000
@@ -73,3 +77,5 @@ Contraseña de todos: `password` (solo datos de prueba).
 - Fase 2: Laravel 13 instalado; login/logout, roles con middleware `rol`, paneles por rol, gestión del personal (RF-01, RF-03). 15 pruebas en verde; probado en navegador (validaciones en español, 403 para veterinario en /usuarios).
 - PR #1 integrado en `main`; rama `feat/base-auth` borrada. Sesión cerrada con todo subido.
 - Fase 3: tablas `propietarios` y `mascotas`; CRUD y búsqueda de propietarios, registro y edición de mascotas (admin); registro público del dueño; «Mis mascotas» del dueño con control RN-10; panel admin con totales. 26 pruebas en verde; probado en navegador (validaciones, registro que liga ficha existente, 403 en mascota ajena).
+- PR #2 integrado en `main`.
+- Fase 4: tablas `consultas`, `tratamientos`, `recetas` y `receta_medicamentos`. El veterinario busca pacientes, ve el historial ordenado por fecha, registra consultas y tratamientos y emite recetas imprimibles. El dueño ve el historial y las recetas de sus mascotas (RN-10). 36 pruebas en verde; probado en navegador (validación por fila en recetas, 403 en receta ajena y en /pacientes para el dueño).

@@ -54,5 +54,12 @@ return [
         'fecha_nacimiento' => 'fecha de nacimiento',
         'peso' => 'peso',
         'color' => 'color',
+        'motivo' => 'motivo',
+        'diagnostico' => 'diagnóstico',
+        'observaciones' => 'observaciones',
+        'descripcion' => 'descripción',
+        'dosis' => 'dosis',
+        'fecha' => 'fecha',
+        'indicaciones' => 'indicaciones',
     ],
 ];
