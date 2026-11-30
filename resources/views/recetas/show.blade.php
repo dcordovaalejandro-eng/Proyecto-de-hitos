@@ -54,6 +54,7 @@
         </div>
 
         {{-- Medicamentos --}}
+        <div class="table-responsive">
         <table class="table table-bordered">
             <thead class="table-light">
                 <tr><th>Medicamento</th><th>Dosis</th><th>Frecuencia</th><th>Duración</th></tr>
@@ -69,6 +70,7 @@
                 @endforeach
             </tbody>
         </table>
+        </div>
 
         @if ($receta->indicaciones)
             <p class="mb-0"><strong>Indicaciones:</strong> {{ $receta->indicaciones }}</p>

@@ -19,7 +19,7 @@
 
 {{-- Últimas consultas atendidas por el veterinario --}}
 <h2 class="h5">Mis últimas consultas</h2>
-<div class="card shadow-sm">
+<div class="card shadow-sm table-responsive">
     <table class="table table-hover mb-0 align-middle">
         <thead class="table-light">
             <tr><th>Fecha</th><th>Paciente</th><th>Motivo</th><th class="text-end"></th></tr>

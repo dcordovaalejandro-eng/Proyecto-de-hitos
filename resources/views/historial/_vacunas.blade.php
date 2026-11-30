@@ -2,7 +2,7 @@
     Tabla de vacunas y desparasitaciones de una mascota, con el estado de cada próxima dosis.
     La usan el veterinario y el dueño. Recibe $mascota (con "vacunas" y "recordatorios" cargados).
 --}}
-<div class="card shadow-sm mb-4">
+<div class="card shadow-sm table-responsive mb-4">
     <table class="table mb-0 align-middle">
         <thead class="table-light">
             <tr>

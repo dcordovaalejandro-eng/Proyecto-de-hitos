@@ -26,7 +26,7 @@
     {{-- Tratamientos (RF-09) --}}
     <div class="col-lg-7">
         <h2 class="h5">Tratamientos administrados</h2>
-        <div class="card shadow-sm mb-3">
+        <div class="card shadow-sm table-responsive mb-3">
             <table class="table mb-0 align-middle">
                 <thead class="table-light">
                     <tr><th>Fecha</th><th>Descripción</th><th>Dosis</th></tr>
@@ -79,7 +79,7 @@
     {{-- Vacunas y desparasitaciones (RF-17); order-lg-last la muestra debajo de tratamientos y recetas --}}
     <div class="col-lg-7 order-lg-last">
         <h2 class="h5">Vacunas y desparasitaciones</h2>
-        <div class="card shadow-sm mb-3">
+        <div class="card shadow-sm table-responsive mb-3">
             <table class="table mb-0 align-middle">
                 <thead class="table-light">
                     <tr><th>Tipo</th><th>Producto</th><th>Aplicación</th><th>Próxima dosis</th></tr>
