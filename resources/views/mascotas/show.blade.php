@@ -35,4 +35,8 @@
         </dl>
     </div>
 </div>
+
+{{-- Historial clínico y recetas (RF-11) --}}
+<h2 class="h5 mt-4 mb-3">Historial clínico</h2>
+@include('historial._consultas', ['consultas' => $mascota->consultas, 'esVeterinario' => false])
 @endsection
