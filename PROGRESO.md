@@ -5,8 +5,13 @@ Fases 1 a 7 terminadas. El código está completo: los 20 requerimientos funcion
 
 **Entrega: 04/12/2026.**
 
+## Al retomar (sesión cerrada el 30/11/2026)
+- La copia local quedó en la rama `feat/pruebas`, sin cambios pendientes y todo subido a GitHub.
+- Único PR abierto: **#6** (fase 7). Las fases 1 a 6 ya están en `main`.
+- MySQL quedó apagado. Abrir Laragon y pulsar *Start All*; si MySQL no arranca, pulsar *Stop* y luego *Start All*. La base `clinica_veterinaria` conserva los datos de prueba (si hace falta: `php artisan migrate:fresh --seed`).
+
 ## Siguiente paso
-1. Integrar el PR de la fase 7 en `main` y hacer `git checkout main && git pull`.
+1. Integrar el PR #6 en `main` (`gh pr merge 6 --merge --delete-branch`) y hacer `git checkout main && git pull`.
 2. **Fase 8** en la rama `docs/informe-final` (crearla desde `main`). Completar `docs/informe.md` según `docs/LP3_Hito_Final.md`:
    - Portada (datos en «Datos para la portada»), cap. 1 Introducción, cap. 2 ya hecho (agregar tabla de cambios respecto al análisis inicial, Anexo B).
    - Cap. 3 Diseño: diagramas UML en PlantUML (casos de uso + 3 especificaciones, clases, 2 de secuencia, modelo de datos igual al script `database/clinica_veterinaria.sql`), exportados a imagen con título «Figura N.».
@@ -94,3 +99,4 @@ Contraseña de todos: `password` (solo datos de prueba).
 - Fase 6: tabla `vacunas`. El veterinario registra vacunas y desparasitaciones desde la consulta; el historial muestra su estado (próximo, vencido, al día). Recordatorios en el panel del dueño (RF-18) y lista con filtros para el administrador (RF-19). 56 pruebas en verde (7 nuevas); probado en navegador.
 - PR #5 integrado en `main`.
 - Fase 7: script SQL `database/clinica_veterinaria.sql` (probado importándolo en una base temporal); instalación probada desde un clon nuevo de GitHub (`composer install`, `key:generate`, `migrate --seed`, 56 pruebas y servidor respondiendo); sección de instalación y usuarios en el README; tablas desplazables en pantallas de 360 px; `docs/casos-de-prueba.md` con 26 casos.
+- Sesión cerrada: todo subido; PR #6 abierto; MySQL apagado.
