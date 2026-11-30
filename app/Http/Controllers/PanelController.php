@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\Consulta;
 use App\Models\Mascota;
 use App\Models\Propietario;
 use App\Models\User;
@@ -23,7 +24,13 @@ class PanelController extends Controller
                 'totalPropietarios' => Propietario::count(),
                 'totalMascotas' => Mascota::count(),
             ]),
-            User::ROL_VETERINARIO => view('panel.veterinario'),
+            User::ROL_VETERINARIO => view('panel.veterinario', [
+                'ultimasConsultas' => Consulta::with('mascota')
+                    ->where('veterinario_id', $usuario->id)
+                    ->orderByDesc('fecha')
+                    ->limit(5)
+                    ->get(),
+            ]),
             // El dueño ve solo sus mascotas (RN-10)
             default => view('panel.dueno', [
                 'mascotas' => $usuario->propietario?->mascotas ?? collect(),

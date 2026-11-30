@@ -28,6 +28,10 @@
                         <li class="nav-item"><a class="nav-link" href="{{ route('usuarios.index') }}">Personal</a></li>
                     @endif
 
+                    @if (auth()->user()->tieneRol('veterinario'))
+                        <li class="nav-item"><a class="nav-link" href="{{ route('pacientes.index') }}">Pacientes</a></li>
+                    @endif
+
                     @if (auth()->user()->tieneRol('dueno'))
                         <li class="nav-item"><a class="nav-link" href="{{ route('mis-mascotas.index') }}">Mis mascotas</a></li>
                     @endif

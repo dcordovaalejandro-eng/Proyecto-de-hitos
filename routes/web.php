@@ -7,6 +7,11 @@ use App\Http\Controllers\AuthController;
 use App\Http\Controllers\MisMascotasController;
 use App\Http\Controllers\PanelController;
 use App\Http\Controllers\RegistroController;
+use App\Http\Controllers\Veterinario\ConsultaController;
+use App\Http\Controllers\Veterinario\PacienteController;
+use App\Http\Controllers\Veterinario\RecetaController;
+use App\Http\Controllers\Veterinario\TratamientoController;
+use App\Http\Controllers\VerRecetaController;
 use Illuminate\Support\Facades\Route;
 
 // La página principal lleva al panel (o al login si no hay sesión)
@@ -40,6 +45,23 @@ Route::middleware('auth')->group(function () {
         Route::get('mascotas/{mascota}/edit', [MascotaController::class, 'edit'])->name('mascotas.edit');
         Route::put('mascotas/{mascota}', [MascotaController::class, 'update'])->name('mascotas.update');
     });
+
+    // Solo veterinario: historial clínico (RN-07: solo él registra información clínica)
+    Route::middleware('rol:veterinario')->group(function () {
+        Route::get('pacientes', [PacienteController::class, 'index'])->name('pacientes.index');
+        Route::get('pacientes/{mascota}', [PacienteController::class, 'show'])->name('pacientes.show');
+        Route::get('pacientes/{mascota}/consultas/create', [ConsultaController::class, 'create'])->name('consultas.create');
+        Route::post('pacientes/{mascota}/consultas', [ConsultaController::class, 'store'])->name('consultas.store');
+        Route::get('consultas/{consulta}', [ConsultaController::class, 'show'])->name('consultas.show');
+        Route::post('consultas/{consulta}/tratamientos', [TratamientoController::class, 'store'])->name('tratamientos.store');
+        // Recetas: solo crear y guardar; no se editan (RN-08)
+        Route::get('consultas/{consulta}/recetas/create', [RecetaController::class, 'create'])->name('recetas.create');
+        Route::post('consultas/{consulta}/recetas', [RecetaController::class, 'store'])->name('recetas.store');
+    });
+
+    // Veterinario y dueño: ver e imprimir una receta (el dueño solo las suyas)
+    Route::get('recetas/{receta}', [VerRecetaController::class, 'show'])
+        ->middleware('rol:veterinario,dueno')->name('recetas.show');
 
     // Solo dueño de mascota: consulta de sus propias mascotas
     Route::middleware('rol:dueno')->group(function () {
