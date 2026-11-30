@@ -69,11 +69,11 @@ No incluye:
 | RF-09 | El veterinario puede registrar los tratamientos administrados en una consulta (descripción, dosis y fecha). | Alta | Historial clínico | Implementado |
 | RF-10 | El veterinario puede emitir una receta digital asociada a una consulta, con uno o más medicamentos (dosis, frecuencia, duración) e indicaciones; la receta se puede ver e imprimir. | Alta | Historial clínico | Implementado |
 | RF-11 | El dueño puede ver el historial clínico y las recetas de sus mascotas. | Media | Historial clínico | Implementado |
-| RF-12 | El administrador puede agendar una cita (consulta o cirugía) indicando mascota, veterinario, fecha, hora y motivo. | Alta | Agenda | Pendiente |
-| RF-13 | El dueño puede solicitar un turno para una de sus mascotas; la solicitud queda en estado «pendiente». | Alta | Agenda | Pendiente |
-| RF-14 | El administrador puede confirmar o rechazar las solicitudes de turno, y cancelar citas. | Alta | Agenda | Pendiente |
-| RF-15 | El veterinario puede ver su agenda filtrada por día. | Alta | Agenda | Pendiente |
-| RF-16 | Al registrar la consulta de una cita confirmada, la cita pasa a estado «atendida». | Media | Agenda | Pendiente |
+| RF-12 | El administrador puede agendar una cita (consulta o cirugía) indicando mascota, veterinario, fecha, hora y motivo. | Alta | Agenda | Implementado |
+| RF-13 | El dueño puede solicitar un turno para una de sus mascotas; la solicitud queda en estado «pendiente». | Alta | Agenda | Implementado |
+| RF-14 | El administrador puede confirmar o rechazar las solicitudes de turno, y cancelar citas. | Alta | Agenda | Implementado |
+| RF-15 | El veterinario puede ver su agenda filtrada por día. | Alta | Agenda | Implementado |
+| RF-16 | Al registrar la consulta de una cita confirmada, la cita pasa a estado «atendida». | Media | Agenda | Implementado |
 | RF-17 | El veterinario puede registrar vacunas y desparasitaciones aplicadas, con la fecha de la próxima dosis. | Alta | Vacunas y recordatorios | Pendiente |
 | RF-18 | El dueño ve en su panel los recordatorios de vacunas y desparasitaciones próximas y vencidas de sus mascotas. | Alta | Vacunas y recordatorios | Pendiente |
 | RF-19 | El administrador puede ver la lista de recordatorios próximos y vencidos de todos los pacientes. | Media | Vacunas y recordatorios | Pendiente |
