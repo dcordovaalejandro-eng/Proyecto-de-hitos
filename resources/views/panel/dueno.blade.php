@@ -3,6 +3,27 @@
 @section('titulo', 'Panel')
 
 @section('contenido')
+{{-- Recordatorios de vacunas y desparasitaciones (RF-18) --}}
+@if ($recordatorios->isNotEmpty())
+    <div class="card border-warning shadow-sm mb-4">
+        <div class="card-header bg-warning-subtle"><strong>Recordatorios de vacunación y desparasitación</strong></div>
+        <ul class="list-group list-group-flush">
+            @foreach ($recordatorios as $vacuna)
+                <li class="list-group-item d-flex justify-content-between align-items-center">
+                    <span>
+                        <strong>{{ $vacuna->mascota->nombre }}</strong>: {{ $vacuna->nombreTipo() }} {{ $vacuna->producto }}
+                        — próxima dosis {{ $vacuna->proxima_dosis->format('d/m/Y') }}
+                    </span>
+                    <span>@include('recordatorios._estado')</span>
+                </li>
+            @endforeach
+        </ul>
+        <div class="card-body py-2">
+            <a href="{{ route('mis-citas.create') }}" class="btn btn-sm btn-success">Solicitar turno</a>
+        </div>
+    </div>
+@endif
+
 <h1 class="h3 mb-4">Mis mascotas</h1>
 
 @include('mascotas._tarjetas')
@@ -25,6 +46,4 @@
 @empty
     <p class="text-muted">No tiene citas próximas.</p>
 @endforelse
-
-<p class="text-muted mt-4">Próximamente verá aquí los recordatorios de vacunación.</p>
 @endsection

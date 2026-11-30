@@ -26,6 +26,7 @@
                     @if (auth()->user()->tieneRol('admin'))
                         <li class="nav-item"><a class="nav-link" href="{{ route('citas.index') }}">Agenda</a></li>
                         <li class="nav-item"><a class="nav-link" href="{{ route('propietarios.index') }}">Propietarios</a></li>
+                        <li class="nav-item"><a class="nav-link" href="{{ route('recordatorios.index') }}">Recordatorios</a></li>
                         <li class="nav-item"><a class="nav-link" href="{{ route('usuarios.index') }}">Personal</a></li>
                     @endif
 

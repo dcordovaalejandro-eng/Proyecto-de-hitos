@@ -7,6 +7,7 @@ use App\Models\Consulta;
 use App\Models\Mascota;
 use App\Models\Propietario;
 use App\Models\User;
+use App\Models\Vacuna;
 use Illuminate\Http\Request;
 use Illuminate\View\View;
 
@@ -26,6 +27,7 @@ class PanelController extends Controller
                 'totalMascotas' => Mascota::count(),
                 'citasHoy' => Cita::whereDate('inicio', today())->whereIn('estado', [Cita::CONFIRMADA, Cita::ATENDIDA])->count(),
                 'solicitudesPendientes' => Cita::where('estado', Cita::PENDIENTE)->count(),
+                'totalRecordatorios' => Vacuna::recordatorios()->count(),
             ]),
             User::ROL_VETERINARIO => view('panel.veterinario', [
                 // Agenda de hoy (RF-15)
@@ -46,7 +48,7 @@ class PanelController extends Controller
         };
     }
 
-    /** Panel del dueño: sus mascotas y sus próximas citas (solo las suyas, RN-10). */
+    /** Panel del dueño: sus mascotas, sus próximas citas y sus recordatorios (solo los suyos, RN-10). */
     private function panelDueno(User $usuario): View
     {
         $mascotas = $usuario->propietario?->mascotas ?? collect();
@@ -58,6 +60,12 @@ class PanelController extends Controller
             ->orderBy('inicio')
             ->get();
 
-        return view('panel.dueno', compact('mascotas', 'proximasCitas'));
+        // Recordatorios de vacunas y desparasitaciones de sus mascotas (RF-18)
+        $recordatorios = Vacuna::recordatorios()
+            ->with('mascota')
+            ->whereIn('mascota_id', $mascotas->pluck('id'))
+            ->get();
+
+        return view('panel.dueno', compact('mascotas', 'proximasCitas', 'recordatorios'));
     }
 }
