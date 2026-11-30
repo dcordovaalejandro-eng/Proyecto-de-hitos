@@ -5,9 +5,10 @@ Las 8 fases están integradas en `main` (PR #1 a #7): sistema completo, 56 prueb
 
 **Entrega: 04/12/2026.**
 
-## Al retomar
-- Rama de trabajo: `docs/enlace-video` (creada desde `main` después del PR #7).
-- MySQL: abrir Laragon y pulsar *Start All*. Para grabar el video con datos limpios: `php artisan migrate:fresh --seed` y `php artisan serve`.
+## Al retomar (sesión cerrada el 30/11/2026)
+- La copia local quedó en la rama `docs/enlace-video`, sin cambios pendientes y todo subido a GitHub. No hay PR abiertos; `main` tiene las 8 fases (PR #1 a #7).
+- MySQL quedó apagado. Abrir Laragon y pulsar *Start All*; si no arranca, *Stop* y luego *Start All*.
+- El enlace al video se pone **a mano** en `docs/informe.docx` (fila «Video» de la portada) y en `docs/informe.md`. El script que generó el Word era temporal y no está en el repositorio.
 
 ## Siguiente paso
 1. Abrir `docs/informe.docx` en Word, aceptar «actualizar campos» (índice) y revisar figuras y tablas.
@@ -105,3 +106,4 @@ Contraseña de todos: `password` (solo datos de prueba).
 - Word generado: `docs/informe.docx` (30 figuras, 21 tablas). PR #7 abierto.
 - PR #7 integrado en `main`. El video queda para el final; la etiqueta `v1.0` se crea después de poner su enlace en el Word.
 - Guion del video minuto a minuto en `docs/guion-video.md`.
+- Sesión cerrada: todo subido en `docs/enlace-video`; MySQL apagado. Solo falta el video, su enlace y la etiqueta `v1.0`.
