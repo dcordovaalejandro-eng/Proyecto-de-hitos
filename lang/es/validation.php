@@ -61,5 +61,9 @@ return [
         'dosis' => 'dosis',
         'fecha' => 'fecha',
         'indicaciones' => 'indicaciones',
+        'mascota_id' => 'mascota',
+        'veterinario_id' => 'veterinario',
+        'tipo' => 'tipo',
+        'hora' => 'hora',
     ],
 ];
