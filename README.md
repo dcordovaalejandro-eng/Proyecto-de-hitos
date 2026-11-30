@@ -46,7 +46,7 @@ Todas las cuentas usan la contraseña `password` (son solo datos de prueba).
 | Veterinaria | `lparedes@clinica.test` |
 | Dueña de mascota | `dueno@clinica.test` |
 
-Los propietarios Jorge Quispe (DNI 41236587) y Rosa Fernández (DNI 70125489) no tienen cuenta: pueden crearla en «Crear cuenta» con su DNI y verán sus mascotas.
+Los propietarios Jorge Quispe (DNI 41236587) y Rosa Fernández (DNI 70125489) no tienen cuenta: pueden crearla en "Crear cuenta" con su DNI y verán sus mascotas.
 
 ## Enunciado
 
