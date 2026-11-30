@@ -1,24 +1,24 @@
 # Progreso
 
 ## Estado actual
-Fases 1 a 7 terminadas. El código está completo: los 20 requerimientos funcionales están implementados y hay 56 pruebas automáticas en verde. Las fases 1 a 6 están en `main` (PR #1 a #5). La fase 7 (script SQL, instalación y casos de prueba) está en la rama `feat/pruebas` con su PR abierto, pendiente de integrar. Falta la fase 8: documentación final y etiqueta `v1.0`.
+Fases 1 a 7 terminadas e integradas en `main` (PR #1 a #6). El código está completo: los 20 requerimientos funcionales están implementados y hay 56 pruebas automáticas en verde. La fase 8 (documentación final) está en curso en la rama `docs/informe-final`: ya están el capítulo 3 (diagramas UML) y la tabla de cambios (Anexo B).
 
 **Entrega: 04/12/2026.**
 
-## Al retomar (sesión cerrada el 30/11/2026)
-- La copia local quedó en la rama `feat/pruebas`, sin cambios pendientes y todo subido a GitHub.
-- Único PR abierto: **#6** (fase 7). Las fases 1 a 6 ya están en `main`.
-- MySQL quedó apagado. Abrir Laragon y pulsar *Start All*; si MySQL no arranca, pulsar *Stop* y luego *Start All*. La base `clinica_veterinaria` conserva los datos de prueba (si hace falta: `php artisan migrate:fresh --seed`).
+## Al retomar
+- Rama de trabajo: `docs/informe-final`.
+- MySQL: abrir Laragon y pulsar *Start All* (solo hace falta para las capturas).
+- Los diagramas están en `docs/diagramas/` (`.puml` y `.png`). Para regenerar un PNG después de editar su `.puml` se usa el servidor público de PlantUML (no hay Java instalado); el script usado comprime el texto y descarga `https://www.plantuml.com/plantuml/png/<código>`.
 
 ## Siguiente paso
-1. Integrar el PR #6 en `main` (`gh pr merge 6 --merge --delete-branch`) y hacer `git checkout main && git pull`.
-2. **Fase 8** en la rama `docs/informe-final` (crearla desde `main`). Completar `docs/informe.md` según `docs/LP3_Hito_Final.md`:
-   - Portada (datos en «Datos para la portada»), cap. 1 Introducción, cap. 2 ya hecho (agregar tabla de cambios respecto al análisis inicial, Anexo B).
-   - Cap. 3 Diseño: diagramas UML en PlantUML (casos de uso + 3 especificaciones, clases, 2 de secuencia, modelo de datos igual al script `database/clinica_veterinaria.sql`), exportados a imagen con título «Figura N.».
-   - Cap. 4 Evidencias: matriz de trazabilidad (Anexo D), casos de prueba (`docs/casos-de-prueba.md`), capturas por funcionalidad, historial de Git, 5 errores y 3 decisiones (Anexo F, ver «Decisiones» de este archivo), bitácora, instalación y usuarios (README), lecciones aprendidas.
-   - Cap. 5 Conclusiones. Convertir a Word (`docs/informe.docx`).
-   - Etiqueta `v1.0` sobre `main` al terminar.
-   - Pendiente del estudiante: grabar el video (máx. 20 min) y poner el enlace en el Word.
+1. **Capítulo 4 Evidencias** en `docs/informe.md`:
+   - Matriz de trazabilidad (RF → caso de uso CU-xx de la Figura 1 → clases → caso de prueba de `docs/casos-de-prueba.md`).
+   - Casos de prueba (copiar o resumir `docs/casos-de-prueba.md`).
+   - Capturas por funcionalidad (guardar en `docs/capturas/`, con «Figura N.» a partir de la 6).
+   - Historial de Git (total de commits, ramas, PR #1 a #7, etiqueta), 5 errores con su commit y 3 decisiones (ver «Decisiones»), bitácora por semana, instalación y usuarios (README), lecciones aprendidas.
+2. **Capítulo 5 Conclusiones.**
+3. Convertir a Word (`docs/informe.docx`), PR de la rama, integrar y etiqueta `v1.0` sobre `main`.
+4. Pendiente del estudiante: grabar el video (máx. 20 min) y poner el enlace en el Word.
 
 ## Plan por fases
 Cada fase de código se trabaja en su rama y se integra en `main` con pull request.
@@ -31,8 +31,8 @@ Cada fase de código se trabaja en su rama y se integra en `main` con pull reque
 | 4 | Historial clínico, tratamientos y recetas digitales | `feat/historial-clinico` | Hecha (PR #3) |
 | 5 | Agenda de consultas y cirugías; el dueño solicita turnos | `feat/agenda` | Hecha (PR #4) |
 | 6 | Recordatorios de vacunación y desparasitación (dentro del sistema) | `feat/recordatorios` | Hecha (PR #5) |
-| 7 | Seeders, script SQL, pruebas (mínimo 12 casos) | `feat/pruebas` | Hecha (PR abierto) |
-| 8 | Diseño UML, evidencias e informe completo; pasar a Word; etiqueta `v1.0` | `docs/informe-final` | Pendiente |
+| 7 | Seeders, script SQL, pruebas (mínimo 12 casos) | `feat/pruebas` | Hecha (PR #6) |
+| 8 | Diseño UML, evidencias e informe completo; pasar a Word; etiqueta `v1.0` | `docs/informe-final` | En curso |
 
 ## Decisiones
 - 2026-11-30: rutina de sesión descrita en `CLAUDE.md`.
@@ -57,6 +57,7 @@ Cada fase de código se trabaja en su rama y se integra en `main` con pull reque
 - 2026-11-30: la regla de recordatorios está en el modelo `Vacuna` (scope `recordatorios`) y la usan el panel del dueño, la lista del administrador y el historial.
 - 2026-11-30: el script `database/clinica_veterinaria.sql` se genera con `mysqldump` después de `migrate:fresh --seed`; trae fechas fijas, por eso el README recomienda las migraciones y deja el script como alternativa. Si cambian las tablas o el seeder, hay que volver a generarlo.
 - 2026-11-30: las tablas van dentro de `.table-responsive` para cumplir RNF-05 (pantallas de 360 px).
+- 2026-11-30: diagramas UML en PlantUML (fuentes `.puml` en el repositorio). En el diagrama de clases solo se dibuja una flecha de herencia hacia `Model` y una nota indica que las demás clases también heredan, para que sea legible. Especificaciones detalladas: CU-13 Solicitar turno, CU-07 Registrar consulta y CU-10 Emitir receta. Secuencias: solicitar turno y registrar consulta.
 
 ## Datos para la portada
 - Estudiante: David Cordova Alejandro
@@ -100,3 +101,4 @@ Contraseña de todos: `password` (solo datos de prueba).
 - PR #5 integrado en `main`.
 - Fase 7: script SQL `database/clinica_veterinaria.sql` (probado importándolo en una base temporal); instalación probada desde un clon nuevo de GitHub (`composer install`, `key:generate`, `migrate --seed`, 56 pruebas y servidor respondiendo); sección de instalación y usuarios en el README; tablas desplazables en pantallas de 360 px; `docs/casos-de-prueba.md` con 26 casos.
 - Sesión cerrada: todo subido; PR #6 abierto; MySQL apagado.
+- PR #6 integrado en `main`. Fase 8 iniciada en `docs/informe-final`: tabla de cambios (Anexo B) y capítulo 3 completo (casos de uso con 3 especificaciones, clases, 2 secuencias y modelo de datos, en `docs/diagramas/`).

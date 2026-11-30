@@ -1,0 +1,137 @@
+@startuml modelo-datos
+' Figura 5. Modelo de datos (igual al script database/clinica_veterinaria.sql)
+' No se muestran las tablas internas de Laravel (sessions, cache, jobs, migrations, password_reset_tokens).
+skinparam shadowing false
+skinparam linetype ortho
+hide circle
+hide empty members
+
+entity users {
+  * id : bigint <<PK>>
+  --
+  * name : varchar(255)
+  * email : varchar(255) <<UQ>>
+  email_verified_at : timestamp
+  * password : varchar(255)
+  * rol : varchar(20)
+  * activo : tinyint(1)
+  remember_token : varchar(100)
+  created_at : timestamp
+  updated_at : timestamp
+}
+
+entity propietarios {
+  * id : bigint <<PK>>
+  --
+  user_id : bigint <<FK, UQ>>
+  * dni : char(8) <<UQ>>
+  * nombres : varchar(100)
+  * apellidos : varchar(100)
+  * telefono : varchar(15)
+  direccion : varchar(200)
+  created_at : timestamp
+  updated_at : timestamp
+}
+
+entity mascotas {
+  * id : bigint <<PK>>
+  --
+  * propietario_id : bigint <<FK>>
+  * nombre : varchar(60)
+  * especie : varchar(20)
+  raza : varchar(60)
+  * sexo : varchar(10)
+  fecha_nacimiento : date
+  peso : decimal(5,2)
+  color : varchar(40)
+  created_at : timestamp
+  updated_at : timestamp
+}
+
+entity citas {
+  * id : bigint <<PK>>
+  --
+  * mascota_id : bigint <<FK>>
+  * veterinario_id : bigint <<FK>>
+  * tipo : varchar(20)
+  * inicio : datetime
+  * fin : datetime
+  * motivo : varchar(200)
+  * estado : varchar(20)
+  created_at : timestamp
+  updated_at : timestamp
+}
+
+entity consultas {
+  * id : bigint <<PK>>
+  --
+  * mascota_id : bigint <<FK>>
+  * veterinario_id : bigint <<FK>>
+  cita_id : bigint <<FK>>
+  * fecha : datetime
+  * motivo : varchar(200)
+  peso : decimal(5,2)
+  * diagnostico : text
+  observaciones : text
+  created_at : timestamp
+  updated_at : timestamp
+}
+
+entity tratamientos {
+  * id : bigint <<PK>>
+  --
+  * consulta_id : bigint <<FK>>
+  * descripcion : varchar(200)
+  dosis : varchar(100)
+  * fecha : date
+  created_at : timestamp
+  updated_at : timestamp
+}
+
+entity recetas {
+  * id : bigint <<PK>>
+  --
+  * consulta_id : bigint <<FK>>
+  indicaciones : text
+  created_at : timestamp
+  updated_at : timestamp
+}
+
+entity receta_medicamentos {
+  * id : bigint <<PK>>
+  --
+  * receta_id : bigint <<FK>>
+  * medicamento : varchar(100)
+  * dosis : varchar(60)
+  * frecuencia : varchar(60)
+  * duracion : varchar(60)
+}
+
+entity vacunas {
+  * id : bigint <<PK>>
+  --
+  * mascota_id : bigint <<FK>>
+  * veterinario_id : bigint <<FK>>
+  consulta_id : bigint <<FK>>
+  * tipo : varchar(20)
+  * producto : varchar(100)
+  * fecha_aplicacion : date
+  proxima_dosis : date
+  created_at : timestamp
+  updated_at : timestamp
+}
+
+users |o--o| propietarios
+propietarios ||--o{ mascotas
+mascotas ||--o{ citas
+users ||--o{ citas
+mascotas ||--o{ consultas
+users ||--o{ consultas
+citas |o--o| consultas
+consultas ||--o{ tratamientos
+consultas ||--o{ recetas
+recetas ||--|{ receta_medicamentos
+mascotas ||--o{ vacunas
+users ||--o{ vacunas
+consultas |o--o{ vacunas
+@enduml

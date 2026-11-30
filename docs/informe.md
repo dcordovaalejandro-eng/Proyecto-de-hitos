@@ -115,16 +115,114 @@ No incluye:
 | RN-10 | Un dueño solo ve la información de sus propias mascotas. |
 
 ### 2.5 Cambios respecto al análisis inicial
-El análisis de los hitos anteriores se rehízo desde cero para este hito final. Esta tabla registra los cambios que se hagan sobre el análisis anterior durante el desarrollo.
+El análisis de los hitos anteriores se rehízo desde cero al comenzar este hito final (commit `f77ad7f`). Durante el desarrollo ese análisis se precisó en los puntos siguientes; no se eliminó ningún requerimiento.
 
 | ID | Requerimiento | Cambio | Motivo |
 |---|---|---|---|
-| — | — | — | *(se completa durante el desarrollo)* |
+| RF-02 | Registro del dueño | Modificado: si el DNI ya estaba registrado por la recepción sin cuenta, se liga esa ficha (y sus mascotas) a la nueva cuenta; si el DNI ya tiene cuenta, se rechaza. | Evitar fichas duplicadas del mismo propietario y que un dueño pierda las mascotas que la clínica ya había cargado. |
+| RF-04, RF-05 | Propietarios y mascotas | Precisado: se registran y editan, pero no se eliminan; la base de datos impide borrar un propietario con mascotas. | Los requerimientos solo piden registrar y editar, y borrar una mascota borraría su historial clínico. |
+| RF-07 | Registrar consulta | Modificado: la fecha y hora se toman del momento y el veterinario es el que inició sesión; si se mide el peso, también se actualiza en la ficha de la mascota. | Evitar datos falsos o mal escritos y mantener el peso actualizado sin un paso extra. |
+| RF-10 | Receta digital | Precisado: la receta tiene hasta 5 medicamentos (las filas vacías se ignoran) y no se puede editar; para corregirla se emite otra. | Cumplir RN-08 y mantener el formulario sin JavaScript. |
+| RF-13 | Solicitar turno | Modificado: el dueño solo puede solicitar consultas; las cirugías las agenda la clínica. | Una cirugía requiere una evaluación previa del veterinario. |
+| RF-15 | Agenda del veterinario | Precisado: muestra solo las citas confirmadas y atendidas del día, con el botón «Atender» que abre el registro de la consulta (RF-16). | Las citas pendientes o rechazadas no son trabajo del veterinario. |
+| RF-17 | Vacunas y desparasitaciones | Precisado: se registran desde la consulta y se guardan en una sola tabla `vacunas` con un campo `tipo`. | Ambas tienen los mismos datos (producto, fecha de aplicación y próxima dosis); una sola tabla simplifica los recordatorios. |
+| RN-03, RN-04 | Horario y cruces | Precisado: las citas se eligen en bloques de 30 minutos entre 08:00 y 19:30; una cirugía debe terminar a las 20:00. Las citas pendientes también ocupan el horario. | Que dos dueños no puedan pedir la misma hora mientras la clínica revisa las solicitudes. |
+| RN-09 | Recordatorios | Precisado: «dosis posterior del mismo tipo» significa mismo tipo y mismo producto. | Una vacuna antirrábica no reemplaza a una triple felina. |
+| RNF-05 | Compatibilidad | Precisado: las tablas van dentro de un contenedor con desplazamiento horizontal. | En pantallas de 360 px de ancho las tablas se salían de la página. |
 
 ---
 
 ## 3. Diseño reformulado
-*(Fase 8: casos de uso, clases, secuencia y modelo de datos.)*
+Los diagramas se hicieron con **PlantUML**. Sus fuentes están en `docs/diagramas/*.puml` y las imágenes en `docs/diagramas/*.png`. Los nombres de clases, métodos y tablas son los mismos que en el código.
+
+### 3.1 Casos de uso
+
+![Figura 1. Diagrama de casos de uso del sistema final](diagramas/casos-de-uso.png)
+
+**Figura 1.** Diagrama de casos de uso del sistema final.
+
+El «Visitante» es una persona sin sesión iniciada: solo puede iniciar sesión o crear su cuenta de dueño. Registrar un tratamiento, emitir una receta y registrar una vacuna extienden a «Registrar consulta», porque se hacen desde el detalle de una consulta ya registrada. «Registrar consulta» extiende a «Ver agenda del día» mediante el botón «Atender».
+
+#### Especificación CU-13: Solicitar turno
+
+| Campo | Descripción |
+|---|---|
+| Nombre | Solicitar turno (RF-13) |
+| Actor | Dueño de mascota |
+| Precondiciones | El dueño inició sesión y tiene al menos una mascota registrada. |
+| Flujo principal | 1. El dueño abre «Mis citas» y pulsa «Solicitar turno». 2. El sistema muestra el formulario con sus mascotas, los veterinarios activos y las horas disponibles (cada 30 minutos de 08:00 a 19:30). 3. El dueño elige mascota, veterinario, fecha, hora y escribe el motivo. 4. El sistema valida los datos, el horario de atención (RN-03) y que el veterinario no tenga otra cita en ese horario (RN-04). 5. El sistema guarda la cita en estado «pendiente» (RN-05) y muestra «Solicitud enviada. La clínica la confirmará en breve.». |
+| Flujos alternativos | 4a. Falta un dato o la mascota no es del dueño: se muestra el error junto al campo y se conservan los datos escritos. 4b. La fecha ya pasó, es domingo o está fuera del horario: «La cita debe ser en una fecha y hora futuras.», «La clínica atiende de lunes a sábado.» o «La cita debe empezar y terminar entre las 08:00 y las 20:00.». 4c. Hay cruce: «El veterinario ya tiene una cita en ese horario. Elija otra hora.». |
+| Postcondiciones | La cita queda registrada como pendiente y aparece en la agenda del administrador para que la confirme o rechace (RF-14). |
+
+#### Especificación CU-07: Registrar consulta
+
+| Campo | Descripción |
+|---|---|
+| Nombre | Registrar consulta (RF-07, RF-16) |
+| Actor | Veterinario |
+| Precondiciones | El veterinario inició sesión. Si viene de la agenda, la cita está confirmada y le pertenece. |
+| Flujo principal | 1. El veterinario pulsa «Atender» en su agenda del día (o busca al paciente y pulsa «Nueva consulta»). 2. El sistema muestra el formulario con los datos de la mascota y, si viene de la agenda, el motivo de la cita. 3. El veterinario escribe el motivo, el peso, el diagnóstico y las observaciones. 4. El sistema valida los datos. 5. En una sola transacción, el sistema guarda la consulta con la fecha y hora actuales y el veterinario que inició sesión, marca la cita como «atendida» (RF-16) y, si se midió el peso, lo actualiza en la ficha de la mascota. 6. El sistema muestra el detalle de la consulta con el mensaje «Consulta registrada. Puede agregar tratamientos y emitir una receta.». |
+| Flujos alternativos | 4a. Falta el motivo o el diagnóstico, o el peso no es un número válido: se muestra el error junto al campo. 5a. La cita no está confirmada, es de otra mascota o de otro veterinario: el sistema responde «no encontrado» (404) y no guarda nada. |
+| Postcondiciones | La consulta aparece en el historial clínico de la mascota (RF-08), visible también para su dueño (RF-11). |
+
+#### Especificación CU-10: Emitir receta digital
+
+| Campo | Descripción |
+|---|---|
+| Nombre | Emitir receta digital (RF-10) |
+| Actor | Veterinario |
+| Precondiciones | El veterinario inició sesión y la consulta ya está registrada. |
+| Flujo principal | 1. En el detalle de la consulta, el veterinario pulsa «Emitir receta». 2. El sistema muestra un formulario con 5 filas de medicamentos y un campo de indicaciones. 3. El veterinario llena una o más filas (medicamento, dosis, frecuencia y duración) y las indicaciones. 4. El sistema ignora las filas vacías y valida las llenas. 5. En una transacción, el sistema guarda la receta y sus medicamentos. 6. El sistema muestra la receta lista para imprimir con el mensaje «Receta emitida correctamente.». |
+| Flujos alternativos | 4a. Todas las filas están vacías: «Debe indicar al menos un medicamento.». 4b. Una fila está incompleta: se indica el dato que falta en esa fila (por ejemplo, «Indique la dosis.»). |
+| Postcondiciones | La receta queda asociada a la consulta y no se puede editar (RN-08). El veterinario y el dueño de la mascota pueden verla e imprimirla; otro dueño recibe un error 403 (RN-10). |
+
+### 3.2 Diagrama de clases
+
+![Figura 2. Diagrama de clases del modelo](diagramas/clases.png)
+
+**Figura 2.** Diagrama de clases del modelo (`app/Models`).
+
+Las clases del modelo heredan de `Model` de Laravel (Eloquent); `User` hereda de `Authenticatable` para poder iniciar sesión. Cada asociación corresponde a un método de relación (`belongsTo`, `hasMany`, `hasOne`). Las composiciones indican que los tratamientos, las recetas y los medicamentos de la receta se borran junto con su consulta o receta (`ON DELETE CASCADE`). Las reglas de negocio están en el modelo: `Cita::errorDeHorario` (RN-03), `Cita::hayCruce` (RN-04), `Cita::puedeCancelarDueno` (RN-06) y `Vacuna::scopeRecordatorios` (RN-09).
+
+Las demás capas siguen el patrón MVC:
+
+| Capa | Clases | Responsabilidad |
+|---|---|---|
+| Controladores (`app/Http/Controllers`) | `AuthController`, `RegistroController`, `PanelController`, `MisMascotasController`, `MisCitasController`, `VerRecetaController`; `Admin\UsuarioController`, `Admin\PropietarioController`, `Admin\MascotaController`, `Admin\CitaController`, `Admin\RecordatorioController`; `Veterinario\AgendaController`, `Veterinario\PacienteController`, `Veterinario\ConsultaController`, `Veterinario\TratamientoController`, `Veterinario\RecetaController`, `Veterinario\VacunaController` | Reciben la petición, llaman al modelo y eligen la vista. |
+| Validación (`app/Http/Requests`) | `CitaRequest`, `ConsultaRequest`, `MascotaRequest`, `PropietarioRequest`, `RecetaRequest`, `RegistroRequest`, `TratamientoRequest`, `UsuarioRequest`, `VacunaRequest` | Validan los datos de cada formulario y definen los mensajes en español. |
+| Seguridad (`app/Http/Middleware`) | `VerificarRol` | Responde 403 si el rol del usuario no tiene permiso para la ruta. |
+| Vistas (`resources/views`) | Plantillas Blade por módulo | Muestran los datos y los mensajes de error y de éxito. |
+
+### 3.3 Diagramas de secuencia
+
+![Figura 3. Secuencia: el dueño solicita un turno](diagramas/secuencia-solicitar-turno.png)
+
+**Figura 3.** Secuencia del caso de uso «Solicitar turno»: vista, middleware, validación (`CitaRequest`), controlador (`MisCitasController`), modelo (`Cita`) y base de datos.
+
+![Figura 4. Secuencia: el veterinario registra una consulta](diagramas/secuencia-registrar-consulta.png)
+
+**Figura 4.** Secuencia del caso de uso «Registrar consulta» desde la agenda: la consulta, el cambio de estado de la cita y el peso se guardan en una sola transacción.
+
+### 3.4 Modelo de datos
+
+![Figura 5. Modelo de datos](diagramas/modelo-datos.png)
+
+**Figura 5.** Modelo relacional de la base de datos `clinica_veterinaria`, igual al script `database/clinica_veterinaria.sql` (PK: clave primaria, FK: clave foránea, UQ: valor único; `*`: campo obligatorio).
+
+No se muestran las tablas internas de Laravel (`sessions`, `cache`, `cache_locks`, `jobs`, `job_batches`, `failed_jobs`, `password_reset_tokens` y `migrations`), que el framework crea y usa por sí solo.
+
+| Tabla | Clave foránea | Referencia | Al borrar |
+|---|---|---|---|
+| propietarios | user_id | users.id | SET NULL |
+| mascotas | propietario_id | propietarios.id | RESTRICT |
+| citas | mascota_id / veterinario_id | mascotas.id / users.id | RESTRICT |
+| consultas | mascota_id / veterinario_id | mascotas.id / users.id | RESTRICT |
+| consultas | cita_id | citas.id | SET NULL |
+| tratamientos | consulta_id | consultas.id | CASCADE |
+| recetas | consulta_id | consultas.id | CASCADE |
+| receta_medicamentos | receta_id | recetas.id | CASCADE |
+| vacunas | mascota_id / veterinario_id | mascotas.id / users.id | RESTRICT |
+| vacunas | consulta_id | consultas.id | SET NULL |
 
 ## 4. Evidencias de desarrollo
 *(Se completa durante el desarrollo.)*
