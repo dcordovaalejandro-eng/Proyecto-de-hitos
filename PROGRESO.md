@@ -11,7 +11,7 @@ Fases 1 a 7 terminadas e integradas en `main` (PR #1 a #6). El código está com
 - Diagramas en `docs/diagramas/` (`.puml` y `.png`, generados con el servidor público de PlantUML porque no hay Java). Capturas en `docs/capturas/` (tomadas con Edge sin ventana mediante un script de Node; si cambia la interfaz, se vuelven a tomar).
 
 ## Siguiente paso
-1. **El estudiante completa** en `docs/informe.md` lo marcado con *(completar)*: evolución por Hito 1 y Hito 2 (sección 4.4) y la bitácora por semana con las horas (sección 4.6).
+1. **El estudiante indica** las horas dedicadas para la bitácora (sección 4.6, marcada con *(completar)*).
 2. Convertir `docs/informe.md` a Word (`docs/informe.docx`) con las imágenes.
 3. Abrir el PR #7 de `docs/informe-final`, integrarlo y crear la etiqueta `v1.0` sobre `main` (`git tag v1.0 && git push origin v1.0`).
 4. Pendiente del estudiante: grabar el video (máx. 20 min) y poner el enlace en la portada del Word.
@@ -35,7 +35,7 @@ Cada fase de código se trabaja en su rama y se integra en `main` con pull reque
 - 2026-11-30: tecnología **Laravel (PHP 8.3) + MySQL 8.4**, entorno local con **Laragon**; modelado de BD con MySQL Workbench.
 - 2026-11-30: tipos de usuario: **administrador/recepcionista**, **veterinario** y **dueño de mascota**.
 - 2026-11-30: los recordatorios se muestran solo dentro del sistema (enviar correos exigiría un servidor y queda fuera del alcance).
-- 2026-11-30: el análisis y diseño se rehacen desde cero (no se reutilizan los de hitos anteriores).
+- 2026-11-30: el análisis y diseño se hacen desde cero (el estudiante no entregó los hitos 1 y 2).
 - 2026-11-30: la documentación se escribe en Markdown y se convierte a Word al final.
 - 2026-11-30: login escrito a mano y Bootstrap 5 por CDN, en vez de Laravel Breeze (Tailwind + npm). Motivo: menos código generado, todo explicable en el video y el proyecto corre sin compilar con Node. *(Decisión técnica para el Anexo F.)*
 - 2026-11-30: RF-02 (registro del dueño) se mueve a la fase 3 porque necesita la tabla de propietarios.
@@ -53,7 +53,7 @@ Cada fase de código se trabaja en su rama y se integra en `main` con pull reque
 - 2026-11-30: la regla de recordatorios está en el modelo `Vacuna` (scope `recordatorios`) y la usan el panel del dueño, la lista del administrador y el historial.
 - 2026-11-30: el script `database/clinica_veterinaria.sql` se genera con `mysqldump` después de `migrate:fresh --seed`; trae fechas fijas, por eso el README recomienda las migraciones y deja el script como alternativa. Si cambian las tablas o el seeder, hay que volver a generarlo.
 - 2026-11-30: las tablas van dentro de `.table-responsive` para cumplir RNF-05 (pantallas de 360 px).
-- 2026-11-30: el historial de Git del hito final está concentrado en un día; la evolución por Hito 1 y Hito 2 y las horas de la bitácora las completa el estudiante, no se inventan.
+- 2026-11-30: no hubo hitos 1 y 2; en el informe, la evolución se muestra por fases y la bitácora es de una sola semana. Las horas las indica el estudiante (no se deducen de los commits, que se hicieron por bloques).
 - 2026-11-30: diagramas UML en PlantUML (fuentes `.puml` en el repositorio). En el diagrama de clases solo se dibuja una flecha de herencia hacia `Model` y una nota indica que las demás clases también heredan, para que sea legible. Especificaciones detalladas: CU-13 Solicitar turno, CU-07 Registrar consulta y CU-10 Emitir receta. Secuencias: solicitar turno y registrar consulta.
 
 ## Datos para la portada
@@ -100,3 +100,4 @@ Contraseña de todos: `password` (solo datos de prueba).
 - Sesión cerrada: todo subido; PR #6 abierto; MySQL apagado.
 - PR #6 integrado en `main`. Fase 8 iniciada en `docs/informe-final`: tabla de cambios (Anexo B) y capítulo 3 completo (casos de uso con 3 especificaciones, clases, 2 secuencias y modelo de datos, en `docs/diagramas/`).
 - Capítulos 4 y 5 del informe: matriz de trazabilidad, 26 casos de prueba, 25 capturas (Figuras 6 a 30), historial de Git, 5 errores y 5 decisiones, bitácora, instalación, lecciones aprendidas y conclusiones. 56 pruebas en verde.
+- Informe corregido: no hubo hitos 1 y 2; evolución por fases y bitácora de una semana.

@@ -115,7 +115,7 @@ No incluye:
 | RN-10 | Un dueño solo ve la información de sus propias mascotas. |
 
 ### 2.5 Cambios respecto al análisis inicial
-El análisis de los hitos anteriores se rehízo desde cero al comenzar este hito final (commit `f77ad7f`). Durante el desarrollo ese análisis se precisó en los puntos siguientes; no se eliminó ningún requerimiento.
+No se entregaron los hitos 1 y 2, por eso el análisis inicial es el que se escribió al comenzar este hito final, antes de programar (commit `f77ad7f`). Durante el desarrollo ese análisis se precisó en los puntos siguientes; no se eliminó ningún requerimiento.
 
 | ID | Requerimiento | Cambio | Motivo |
 |---|---|---|---|
@@ -422,11 +422,18 @@ Las capturas se tomaron con los datos de prueba (`php artisan migrate:fresh --se
 
 **Evolución por hito**
 
-| Hito | Qué se entregó | Evidencia en Git |
-|---|---|---|
-| Hito 1 | *(completar: qué se presentó en el hito 1)* | *(completar)* |
-| Hito 2 | *(completar: qué se presentó en el hito 2)* | *(completar)* |
-| Hito final | Análisis y diseño rehechos desde cero; sistema completo en 8 fases | Commits `4a9d7c3` a `v1.0`; PR #1 a #7 |
+No se entregaron los hitos 1 y 2: todo el proyecto se desarrolló para el hito final. Por eso la evolución se muestra por fases, cada una en su rama y con su pull request.
+
+| Fase | Contenido | Rama / PR | Commits |
+|---|---|---|---|
+| 1 | Enunciado, requisitos del hito, decisiones técnicas y análisis | `main` | `4a9d7c3` a `f77ad7f` |
+| 2 | Laravel, MySQL, login, roles y gestión del personal | `feat/base-auth` / #1 | `fbf3d67` a `dc10795` |
+| 3 | Propietarios, mascotas y registro del dueño | `feat/propietarios-mascotas` / #2 | `722e306` a `ea1dfb2` |
+| 4 | Historial clínico, tratamientos y recetas | `feat/historial-clinico` / #3 | `9dbb78a` a `7255af6` |
+| 5 | Agenda de consultas y cirugías | `feat/agenda` / #4 | `615c7a1` a `848443e` |
+| 6 | Vacunas, desparasitaciones y recordatorios | `feat/recordatorios` / #5 | `210c534` a `9a779c7` |
+| 7 | Script SQL, instalación y casos de prueba | `feat/pruebas` / #6 | `972d896` a `d544b6f` |
+| 8 | Diseño UML, evidencias, informe y etiqueta `v1.0` | `docs/informe-final` / #7 | `bb6640a` en adelante |
 
 ### 4.5 Errores corregidos y decisiones técnicas
 
@@ -447,13 +454,11 @@ Las capturas se tomaron con los datos de prueba (`php artisan migrate:fresh --se
 | 5 | Las reglas de la agenda y de los recordatorios están en los modelos `Cita` y `Vacuna`. | Escribirlas en cada controlador. | Se usan en varios controladores; en el modelo no se repite código y se respeta MVC. |
 
 ### 4.6 Bitácora consolidada
+El proyecto se desarrolló en una sola semana, entre el 30/11/2026 y la entrega del 04/12/2026.
 
 | Semana | Lo realizado | Tiempo | Dificultades |
 |---|---|---|---|
-| *(completar)* | Hito 1 *(completar)* | *(h)* | *(completar)* |
-| *(completar)* | Hito 2 *(completar)* | *(h)* | *(completar)* |
-| 30/11/2026 | Análisis rehecho (RF, RNF, actores y reglas). Fases 2 a 7: login y roles, propietarios y mascotas, historial clínico y recetas, agenda, recordatorios, script SQL y pruebas. PR #1 a #6. | *(h)* | MySQL no iniciaba en Laragon; zona horaria de la agenda; errores de la receta en su fila. |
-| 30/11 a 04/12/2026 | Fase 8: diagramas UML, evidencias, informe en Word, etiqueta `v1.0` y video. | *(h)* | *(completar)* |
+| 30/11 a 04/12/2026 | Fase 1: análisis (RF, RNF, actores y reglas de negocio) y plan por fases. Fases 2 a 7: login y roles, propietarios y mascotas, historial clínico y recetas, agenda, recordatorios, script SQL y pruebas (PR #1 a #6). Fase 8: diagramas UML, evidencias, informe en Word, etiqueta `v1.0` y video. | *(completar: horas)* | MySQL no iniciaba en Laragon; zona horaria de la agenda; errores de la receta en su fila; tablas anchas en el celular. |
 
 ### 4.7 Instalación y usuarios de prueba
 
