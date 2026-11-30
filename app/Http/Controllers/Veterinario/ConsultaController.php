@@ -71,7 +71,7 @@ class ConsultaController extends Controller
     /** Detalle de la consulta con sus tratamientos y recetas. */
     public function show(Consulta $consulta): View
     {
-        $consulta->load('mascota.propietario', 'veterinario', 'tratamientos', 'recetas.medicamentos');
+        $consulta->load('mascota.propietario', 'veterinario', 'tratamientos', 'recetas.medicamentos', 'vacunas');
 
         return view('veterinario.consultas.show', compact('consulta'));
     }

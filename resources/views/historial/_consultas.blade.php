@@ -38,6 +38,19 @@
                 </ul>
             @endif
 
+            {{-- Vacunas y desparasitaciones de la consulta --}}
+            @if ($consulta->vacunas->isNotEmpty())
+                <div class="mt-2"><span class="text-muted">Vacunas y desparasitaciones:</span></div>
+                <ul class="mb-1">
+                    @foreach ($consulta->vacunas as $vacuna)
+                        <li>
+                            {{ $vacuna->nombreTipo() }}: {{ $vacuna->producto }}
+                            @if ($vacuna->proxima_dosis) (próxima dosis: {{ $vacuna->proxima_dosis->format('d/m/Y') }}) @endif
+                        </li>
+                    @endforeach
+                </ul>
+            @endif
+
             {{-- Recetas de la consulta --}}
             @foreach ($consulta->recetas as $receta)
                 <a href="{{ route('recetas.show', $receta) }}" class="btn btn-sm btn-outline-primary mt-2">
