@@ -21,6 +21,8 @@ class ConsultaRequest extends FormRequest
             'peso' => ['nullable', 'numeric', 'min:0.01', 'max:999'],
             'diagnostico' => ['required', 'string', 'max:2000'],
             'observaciones' => ['nullable', 'string', 'max:2000'],
+            // Cita de la agenda que se está atendiendo (opcional, RF-16)
+            'cita_id' => ['nullable', 'integer'],
         ];
     }
 }

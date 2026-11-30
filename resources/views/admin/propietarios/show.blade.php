@@ -55,6 +55,7 @@
                     <td>{{ $mascota->edad() }}</td>
                     <td>{{ $mascota->peso ? $mascota->peso.' kg' : '—' }}</td>
                     <td class="text-end">
+                        <a href="{{ route('citas.create', ['mascota' => $mascota->id]) }}" class="btn btn-sm btn-outline-success">Agendar cita</a>
                         <a href="{{ route('mascotas.edit', $mascota) }}" class="btn btn-sm btn-outline-primary">Editar</a>
                     </td>
                 </tr>

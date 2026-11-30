@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\Cita;
 use App\Models\Consulta;
 use App\Models\Mascota;
 use App\Models\Propietario;
@@ -23,8 +24,17 @@ class PanelController extends Controller
                 'totalPersonal' => User::whereIn('rol', User::ROLES_PERSONAL)->count(),
                 'totalPropietarios' => Propietario::count(),
                 'totalMascotas' => Mascota::count(),
+                'citasHoy' => Cita::whereDate('inicio', today())->whereIn('estado', [Cita::CONFIRMADA, Cita::ATENDIDA])->count(),
+                'solicitudesPendientes' => Cita::where('estado', Cita::PENDIENTE)->count(),
             ]),
             User::ROL_VETERINARIO => view('panel.veterinario', [
+                // Agenda de hoy (RF-15)
+                'citas' => Cita::with('mascota.propietario', 'consulta')
+                    ->where('veterinario_id', $usuario->id)
+                    ->whereIn('estado', [Cita::CONFIRMADA, Cita::ATENDIDA])
+                    ->whereDate('inicio', today())
+                    ->orderBy('inicio')
+                    ->get(),
                 'ultimasConsultas' => Consulta::with('mascota')
                     ->where('veterinario_id', $usuario->id)
                     ->orderByDesc('fecha')
@@ -32,9 +42,22 @@ class PanelController extends Controller
                     ->get(),
             ]),
             // El dueño ve solo sus mascotas (RN-10)
-            default => view('panel.dueno', [
-                'mascotas' => $usuario->propietario?->mascotas ?? collect(),
-            ]),
+            default => $this->panelDueno($usuario),
         };
+    }
+
+    /** Panel del dueño: sus mascotas y sus próximas citas (solo las suyas, RN-10). */
+    private function panelDueno(User $usuario): View
+    {
+        $mascotas = $usuario->propietario?->mascotas ?? collect();
+
+        $proximasCitas = Cita::with('mascota', 'veterinario')
+            ->whereIn('mascota_id', $mascotas->pluck('id'))
+            ->whereIn('estado', [Cita::PENDIENTE, Cita::CONFIRMADA])
+            ->where('inicio', '>=', now())
+            ->orderBy('inicio')
+            ->get();
+
+        return view('panel.dueno', compact('mascotas', 'proximasCitas'));
     }
 }
