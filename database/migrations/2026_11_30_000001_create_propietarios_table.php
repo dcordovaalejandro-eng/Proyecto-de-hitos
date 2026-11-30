@@ -17,7 +17,7 @@ return new class extends Migration
             $table->id();
             // Cuenta del dueño (opcional); una cuenta tiene como máximo una ficha
             $table->foreignId('user_id')->nullable()->unique()->constrained('users')->nullOnDelete();
-            $table->char('dni', 8)->unique(); // RN-02: DNI único de 8 dígitos
+            $table->char('dni', 8)->unique(); // DNI único de 8 dígitos
             $table->string('nombres', 100);
             $table->string('apellidos', 100);
             $table->string('telefono', 15);

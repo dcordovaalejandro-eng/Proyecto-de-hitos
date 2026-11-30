@@ -10,9 +10,9 @@ use Illuminate\Validation\Rule;
 use Illuminate\Validation\Validator;
 
 /**
- * Validación de una cita, tanto la que agenda el administrador (RF-12)
- * como la que solicita el dueño (RF-13).
- * Además de los campos, revisa el horario de atención (RN-03) y los cruces (RN-04).
+ * Validación de una cita, tanto la que agenda el administrador
+ * como la que solicita el dueño.
+ * Además de los campos, revisa el horario de atención y los cruces.
  */
 class CitaRequest extends FormRequest
 {
@@ -25,7 +25,7 @@ class CitaRequest extends FormRequest
     {
         $usuario = $this->user();
 
-        // El dueño solo puede elegir sus propias mascotas (RN-10) y solo pide consultas;
+        // El dueño solo puede elegir sus propias mascotas y solo pide consultas;
         // las cirugías las agenda la clínica.
         $mascotas = $usuario->tieneRol(User::ROL_DUENO)
             ? Rule::in($usuario->propietario?->mascotas->pluck('id')->all() ?? [])
@@ -64,14 +64,14 @@ class CitaRequest extends FormRequest
                 $inicio = $this->inicio();
                 $tipo = $this->input('tipo');
 
-                // RN-03: fecha futura, lunes a sábado, de 08:00 a 20:00
+                // fecha futura, lunes a sábado, de 08:00 a 20:00
                 if ($error = Cita::errorDeHorario($inicio, $tipo)) {
                     $validator->errors()->add('hora', $error);
 
                     return;
                 }
 
-                // RN-04: el veterinario no puede tener dos citas que se superpongan
+                // el veterinario no puede tener dos citas que se superpongan
                 $fin = Cita::calcularFin($inicio, $tipo);
                 if (Cita::hayCruce((int) $this->input('veterinario_id'), $inicio, $fin)) {
                     $validator->errors()->add('hora', 'El veterinario ya tiene una cita en ese horario. Elija otra hora.');

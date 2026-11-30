@@ -13,7 +13,7 @@ use Illuminate\Support\Facades\DB;
 use Illuminate\View\View;
 
 /**
- * Registro de consultas por el veterinario (RF-07).
+ * Registro de consultas por el veterinario.
  * Desde el detalle de la consulta se agregan tratamientos y recetas.
  */
 class ConsultaController extends Controller
@@ -40,7 +40,7 @@ class ConsultaController extends Controller
                 'fecha' => now(),
             ]);
 
-            // RF-16: la cita confirmada que se atendió pasa a "atendida"
+            // la cita confirmada que se atendió pasa a "atendida"
             $cita?->update(['estado' => Cita::ATENDIDA]);
 
             // Si se midió el peso, se actualiza también en la ficha de la mascota

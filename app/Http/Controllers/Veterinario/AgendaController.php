@@ -9,7 +9,7 @@ use Illuminate\Http\Request;
 use Illuminate\View\View;
 
 /**
- * Agenda del veterinario filtrada por día (RF-15).
+ * Agenda del veterinario filtrada por día.
  */
 class AgendaController extends Controller
 {

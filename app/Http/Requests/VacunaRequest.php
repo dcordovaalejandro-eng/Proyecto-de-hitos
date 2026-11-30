@@ -7,7 +7,7 @@ use Illuminate\Foundation\Http\FormRequest;
 use Illuminate\Validation\Rule;
 
 /**
- * Validación del registro de una vacuna o desparasitación (RF-17).
+ * Validación del registro de una vacuna o desparasitación.
  */
 class VacunaRequest extends FormRequest
 {

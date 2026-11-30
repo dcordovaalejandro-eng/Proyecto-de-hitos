@@ -12,9 +12,9 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasOne;
 
 /**
- * Cita de una mascota con un veterinario (RF-12 a RF-16).
- * Aquí están las reglas de la agenda: horario de atención (RN-03),
- * duración y cruces (RN-04), estados (RN-05) y cancelación del dueño (RN-06).
+ * Cita de una mascota con un veterinario.
+ * Aquí están las reglas de la agenda: horario de atención,
+ * duración y cruces, estados y cancelación del dueño.
  */
 #[Fillable(['mascota_id', 'veterinario_id', 'tipo', 'inicio', 'fin', 'motivo', 'estado'])]
 class Cita extends Model
@@ -22,7 +22,7 @@ class Cita extends Model
     /** @use HasFactory<CitaFactory> */
     use HasFactory;
 
-    // Tipos de cita y su duración en minutos (RN-04)
+    // Tipos de cita y su duración en minutos
     public const TIPO_CONSULTA = 'consulta';
     public const TIPO_CIRUGIA = 'cirugia';
 
@@ -36,7 +36,7 @@ class Cita extends Model
         self::TIPO_CIRUGIA => 120,
     ];
 
-    // Estados de la cita (RN-05)
+    // Estados de la cita
     public const PENDIENTE = 'pendiente';
     public const CONFIRMADA = 'confirmada';
     public const ATENDIDA = 'atendida';
@@ -51,7 +51,7 @@ class Cita extends Model
         self::CANCELADA => 'Cancelada',
     ];
 
-    // Horario de atención (RN-03): lunes a sábado de 08:00 a 20:00
+    // Horario de atención: lunes a sábado de 08:00 a 20:00
     public const HORA_APERTURA = '08:00';
     public const HORA_CIERRE = '20:00';
 
@@ -75,7 +75,7 @@ class Cita extends Model
         return $this->belongsTo(User::class, 'veterinario_id');
     }
 
-    /** Consulta registrada al atender la cita (RF-16). */
+    /** Consulta registrada al atender la cita. */
     public function consulta(): HasOne
     {
         return $this->hasOne(Consulta::class);
@@ -109,7 +109,7 @@ class Cita extends Model
     }
 
     /**
-     * RN-03: revisa que la cita sea futura, de lunes a sábado y que termine dentro del horario.
+     * Revisa que la cita sea futura, de lunes a sábado y que termine dentro del horario.
      * Devuelve el mensaje de error, o null si la fecha y hora son válidas.
      */
     public static function errorDeHorario(Carbon $inicio, string $tipo): ?string
@@ -132,7 +132,7 @@ class Cita extends Model
     }
 
     /**
-     * RN-04: indica si el veterinario ya tiene otra cita (pendiente o confirmada) que se cruce
+     * Indica si el veterinario ya tiene otra cita (pendiente o confirmada) que se cruce
      * con el horario indicado. Dos citas se cruzan si una empieza antes de que la otra termine.
      */
     public static function hayCruce(int $veterinarioId, Carbon $inicio, Carbon $fin, ?int $ignorarId = null): bool
@@ -146,7 +146,7 @@ class Cita extends Model
     }
 
     /**
-     * RN-06: el dueño puede cancelar una cita pendiente,
+     * El dueño puede cancelar una cita pendiente,
      * o una confirmada si faltan al menos 24 horas.
      */
     public function puedeCancelarDueno(): bool

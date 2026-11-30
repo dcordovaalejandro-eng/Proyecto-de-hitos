@@ -36,11 +36,11 @@
     </div>
 </div>
 
-{{-- Vacunas y desparasitaciones con su estado (RN-09) --}}
+{{-- Vacunas y desparasitaciones con su estado --}}
 <h2 class="h5 mt-4 mb-3">Vacunas y desparasitaciones</h2>
 @include('historial._vacunas')
 
-{{-- Historial clínico y recetas (RF-11) --}}
+{{-- Historial clínico y recetas --}}
 <h2 class="h5 mt-4 mb-3">Historial clínico</h2>
 @include('historial._consultas', ['consultas' => $mascota->consultas, 'esVeterinario' => false])
 @endsection

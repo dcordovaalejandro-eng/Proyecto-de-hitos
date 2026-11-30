@@ -1,6 +1,6 @@
 {{--
     Historial clínico: lista de consultas con sus tratamientos y recetas, de la más reciente a la más antigua.
-    Lo usan el veterinario (RF-08) y el dueño (RF-11). Recibe $consultas y $esVeterinario.
+    Lo usan el veterinario y el dueño. Recibe $consultas y $esVeterinario.
 --}}
 @forelse ($consultas as $consulta)
     <div class="card shadow-sm mb-3">

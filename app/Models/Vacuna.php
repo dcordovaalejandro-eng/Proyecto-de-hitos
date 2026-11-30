@@ -10,10 +10,10 @@ use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 
 /**
- * Vacuna o desparasitación aplicada a una mascota (RF-17).
- * También calcula los recordatorios según RN-09:
- *  - «próximo»: faltan 30 días o menos para la próxima dosis;
- *  - «vencido»: la fecha de la próxima dosis ya pasó;
+ * Vacuna o desparasitación aplicada a una mascota.
+ * También calcula los recordatorios según la fecha de la próxima dosis:
+ *  - "próximo": faltan 30 días o menos para la próxima dosis;
+ *  - "vencido": la fecha de la próxima dosis ya pasó;
  * en ambos casos, solo si no se registró una dosis posterior del mismo tipo y producto.
  */
 #[Fillable(['mascota_id', 'veterinario_id', 'consulta_id', 'tipo', 'producto', 'fecha_aplicacion', 'proxima_dosis'])]
@@ -30,7 +30,7 @@ class Vacuna extends Model
         self::TIPO_DESPARASITACION => 'Desparasitación',
     ];
 
-    // Días de anticipación con que se avisa una dosis (RN-09)
+    // Días de anticipación con que se avisa una dosis
     public const DIAS_AVISO = 30;
 
     public const PROXIMO = 'proximo';
@@ -63,7 +63,7 @@ class Vacuna extends Model
     }
 
     /**
-     * Recordatorios pendientes (RN-09): última dosis de cada tipo y producto
+     * Recordatorios pendientes: última dosis de cada tipo y producto
      * cuya próxima dosis ya venció o vence dentro de los próximos 30 días.
      */
     public function scopeRecordatorios(Builder $consulta): void
@@ -82,7 +82,7 @@ class Vacuna extends Model
             ->orderBy('proxima_dosis');
     }
 
-    /** Estado del recordatorio: «vencido» si la fecha ya pasó, si no «próximo». */
+    /** Estado del recordatorio: "vencido" si la fecha ya pasó, si no "próximo". */
     public function estadoRecordatorio(): string
     {
         return $this->proxima_dosis->lessThan(today()) ? self::VENCIDO : self::PROXIMO;

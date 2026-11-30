@@ -5,7 +5,7 @@ namespace App\Http\Requests;
 use Illuminate\Foundation\Http\FormRequest;
 
 /**
- * Reglas de validación de una receta digital (RF-10).
+ * Reglas de validación de una receta digital.
  * El formulario trae varias filas de medicamentos; las filas vacías se ignoran.
  */
 class RecetaRequest extends FormRequest

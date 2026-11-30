@@ -93,8 +93,8 @@ class DatabaseSeeder extends Seeder
     }
 
     /**
-     * Vacunas de ejemplo para ver los recordatorios (RN-09):
-     * Firulais tiene una antirrábica «próxima», Rocky una desparasitación «vencida»
+     * Vacunas de ejemplo para ver los recordatorios:
+     * Firulais tiene una antirrábica "próxima", Rocky una desparasitación "vencida"
      * y Misha una vacuna vencida que ya se volvió a aplicar (no genera recordatorio).
      */
     private function crearVacunas(Mascota $firulais, Mascota $misha, Mascota $rocky, User $carlos, User $lucia): void

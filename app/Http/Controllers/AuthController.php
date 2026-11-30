@@ -8,7 +8,7 @@ use Illuminate\Support\Facades\Auth;
 use Illuminate\View\View;
 
 /**
- * Inicio y cierre de sesión (RF-01).
+ * Inicio y cierre de sesión.
  */
 class AuthController extends Controller
 {

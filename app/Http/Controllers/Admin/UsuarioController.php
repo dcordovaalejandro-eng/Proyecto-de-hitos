@@ -10,7 +10,7 @@ use Illuminate\Http\Request;
 use Illuminate\View\View;
 
 /**
- * Gestión de las cuentas del personal: administradores y veterinarios (RF-03).
+ * Gestión de las cuentas del personal: administradores y veterinarios.
  * Solo accede el administrador.
  */
 class UsuarioController extends Controller

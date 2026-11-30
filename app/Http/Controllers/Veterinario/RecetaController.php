@@ -10,8 +10,8 @@ use Illuminate\Support\Facades\DB;
 use Illuminate\View\View;
 
 /**
- * Emisión de recetas digitales (RF-10).
- * RN-08: no hay edición; si hay un error se emite una receta nueva.
+ * Emisión de recetas digitales.
+ * No se pueden editar: si hay un error se emite una receta nueva.
  */
 class RecetaController extends Controller
 {

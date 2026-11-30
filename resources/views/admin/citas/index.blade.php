@@ -62,7 +62,7 @@
                     <td>{{ $cita->motivo }}</td>
                     <td><span class="badge bg-{{ $cita->colorEstado() }}">{{ $cita->nombreEstado() }}</span></td>
                     <td class="text-end text-nowrap">
-                        {{-- Acciones según el estado (RF-14) --}}
+                        {{-- Acciones según el estado --}}
                         @if ($cita->estado === \App\Models\Cita::PENDIENTE)
                             <form method="POST" action="{{ route('citas.confirmar', $cita) }}" class="d-inline">
                                 @csrf @method('PATCH')

@@ -10,7 +10,7 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 
 /**
- * Consulta veterinaria de una mascota (RF-07). Es la base del historial clínico:
+ * Consulta veterinaria de una mascota. Es la base del historial clínico:
  * de ella dependen los tratamientos y las recetas.
  */
 #[Fillable(['mascota_id', 'veterinario_id', 'cita_id', 'fecha', 'motivo', 'peso', 'diagnostico', 'observaciones'])]
@@ -39,7 +39,7 @@ class Consulta extends Model
         return $this->belongsTo(User::class, 'veterinario_id');
     }
 
-    /** Cita de la que viene la consulta, si la hubo (RF-16). */
+    /** Cita de la que viene la consulta, si la hubo. */
     public function cita(): BelongsTo
     {
         return $this->belongsTo(Cita::class);
@@ -51,7 +51,7 @@ class Consulta extends Model
         return $this->hasMany(Tratamiento::class)->orderBy('fecha');
     }
 
-    /** Vacunas y desparasitaciones aplicadas en la consulta (RF-17). */
+    /** Vacunas y desparasitaciones aplicadas en la consulta. */
     public function vacunas(): HasMany
     {
         return $this->hasMany(Vacuna::class)->orderBy('id');

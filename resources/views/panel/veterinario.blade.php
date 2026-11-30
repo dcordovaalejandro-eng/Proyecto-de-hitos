@@ -8,7 +8,7 @@
     <a href="{{ route('pacientes.index') }}" class="btn btn-success">Buscar paciente</a>
 </div>
 
-{{-- Agenda de hoy (RF-15) --}}
+{{-- Agenda de hoy --}}
 <div class="d-flex justify-content-between align-items-center mb-2">
     <h2 class="h5 mb-0">Mi agenda de hoy</h2>
     <a href="{{ route('agenda.index') }}">Ver otros días</a>

@@ -23,7 +23,7 @@
 </div>
 
 <div class="row g-4">
-    {{-- Tratamientos (RF-09) --}}
+    {{-- Tratamientos --}}
     <div class="col-lg-7">
         <h2 class="h5">Tratamientos administrados</h2>
         <div class="card shadow-sm table-responsive mb-3">
@@ -76,7 +76,7 @@
         </div>
     </div>
 
-    {{-- Vacunas y desparasitaciones (RF-17); order-lg-last la muestra debajo de tratamientos y recetas --}}
+    {{-- Vacunas y desparasitaciones; order-lg-last la muestra debajo de tratamientos y recetas --}}
     <div class="col-lg-7 order-lg-last">
         <h2 class="h5">Vacunas y desparasitaciones</h2>
         <div class="card shadow-sm table-responsive mb-3">
@@ -141,7 +141,7 @@
         </div>
     </div>
 
-    {{-- Recetas (RF-10) --}}
+    {{-- Recetas --}}
     <div class="col-lg-5">
         <div class="d-flex justify-content-between align-items-center mb-2">
             <h2 class="h5 mb-0">Recetas</h2>

@@ -6,7 +6,7 @@ use Illuminate\Foundation\Http\FormRequest;
 use Illuminate\Validation\Rule;
 
 /**
- * Reglas de validación del registro público de un dueño de mascota (RF-02).
+ * Reglas de validación del registro público de un dueño de mascota.
  */
 class RegistroRequest extends FormRequest
 {

@@ -50,7 +50,7 @@ Route::middleware('auth')->group(function () {
         Route::get('mascotas/{mascota}/edit', [MascotaController::class, 'edit'])->name('mascotas.edit');
         Route::put('mascotas/{mascota}', [MascotaController::class, 'update'])->name('mascotas.update');
 
-        // Agenda de la clínica (RF-12, RF-14)
+        // Agenda de la clínica
         Route::get('citas', [CitaController::class, 'index'])->name('citas.index');
         Route::get('citas/create', [CitaController::class, 'create'])->name('citas.create');
         Route::post('citas', [CitaController::class, 'store'])->name('citas.store');
@@ -58,11 +58,11 @@ Route::middleware('auth')->group(function () {
         Route::patch('citas/{cita}/rechazar', [CitaController::class, 'rechazar'])->name('citas.rechazar');
         Route::patch('citas/{cita}/cancelar', [CitaController::class, 'cancelar'])->name('citas.cancelar');
 
-        // Recordatorios de todos los pacientes (RF-19)
+        // Recordatorios de todos los pacientes
         Route::get('recordatorios', [RecordatorioController::class, 'index'])->name('recordatorios.index');
     });
 
-    // Solo veterinario: historial clínico (RN-07: solo él registra información clínica)
+    // Solo veterinario: historial clínico (solo él registra información clínica)
     Route::middleware('rol:veterinario')->group(function () {
         Route::get('agenda', [AgendaController::class, 'index'])->name('agenda.index');
         Route::get('pacientes', [PacienteController::class, 'index'])->name('pacientes.index');
@@ -72,7 +72,7 @@ Route::middleware('auth')->group(function () {
         Route::get('consultas/{consulta}', [ConsultaController::class, 'show'])->name('consultas.show');
         Route::post('consultas/{consulta}/tratamientos', [TratamientoController::class, 'store'])->name('tratamientos.store');
         Route::post('consultas/{consulta}/vacunas', [VacunaController::class, 'store'])->name('vacunas.store');
-        // Recetas: solo crear y guardar; no se editan (RN-08)
+        // Recetas: solo crear y guardar; no se editan
         Route::get('consultas/{consulta}/recetas/create', [RecetaController::class, 'create'])->name('recetas.create');
         Route::post('consultas/{consulta}/recetas', [RecetaController::class, 'store'])->name('recetas.store');
     });
@@ -85,7 +85,7 @@ Route::middleware('auth')->group(function () {
     Route::middleware('rol:dueno')->group(function () {
         Route::get('mis-mascotas', [MisMascotasController::class, 'index'])->name('mis-mascotas.index');
         Route::get('mis-mascotas/{mascota}', [MisMascotasController::class, 'show'])->name('mis-mascotas.show');
-        // Turnos del dueño (RF-13, RN-06)
+        // Turnos del dueño
         Route::get('mis-citas', [MisCitasController::class, 'index'])->name('mis-citas.index');
         Route::get('mis-citas/create', [MisCitasController::class, 'create'])->name('mis-citas.create');
         Route::post('mis-citas', [MisCitasController::class, 'store'])->name('mis-citas.store');
