@@ -1,19 +1,19 @@
 # Progreso
 
 ## Estado actual
-Enunciado (`README.md`) y requisitos del hito final (`docs/LP3_Hito_Final.md`) guardados. Decisiones técnicas tomadas. Aún no hay código.
+Análisis escrito en `docs/informe.md` (20 RF, 7 RNF, actores, 10 reglas de negocio), pendiente de revisión del usuario. Aún no hay código.
 
 **Entrega: 04/12/2026.**
 
 ## Siguiente paso
-Fase 1: escribir el análisis en `docs/informe.md` (requerimientos funcionales y no funcionales, actores, reglas de negocio).
+Revisar el análisis con el usuario; luego Fase 2 (proyecto Laravel base, login y roles) en la rama `feat/base-auth`.
 
 ## Plan por fases
 Cada fase de código se trabaja en su rama y se integra en `main` con pull request.
 
 | Fase | Contenido | Rama | Estado |
 |---|---|---|---|
-| 1 | Análisis: RF, RNF, actores y reglas de negocio en `docs/informe.md` | `main` (docs) | Pendiente |
+| 1 | Análisis: RF, RNF, actores y reglas de negocio en `docs/informe.md` | `main` (docs) | Hecha (en revisión) |
 | 2 | Proyecto Laravel base, conexión MySQL, login y roles | `feat/base-auth` | Pendiente |
 | 3 | Propietarios y mascotas (CRUD) | `feat/propietarios-mascotas` | Pendiente |
 | 4 | Historial clínico, tratamientos y recetas digitales | `feat/historial-clinico` | Pendiente |
@@ -34,7 +34,7 @@ Cada fase de código se trabaja en su rama y se integra en `main` con pull reque
 - Estudiante: David Cordova Alejandro
 - Curso: Lenguaje de Programación 3
 - Docente: Mg. Omar Sulca Correa
-- Código de estudiante: no tiene
+- Código de estudiante: 2018210142
 - Enlace al video: pendiente
 
 ## Bitácora
@@ -43,3 +43,4 @@ Cada fase de código se trabaja en su rama y se integra en `main` con pull reque
 - Creado `README.md` con el enunciado del proyecto.
 - Transcrito el PDF del hito final a `docs/LP3_Hito_Final.md` y resumidas sus reglas en `CLAUDE.md`.
 - Definidas tecnología, tipos de usuario, alcance de recordatorios y plan por fases.
+- Fase 1: análisis (requerimientos, actores y reglas de negocio) escrito en `docs/informe.md`.
