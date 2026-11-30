@@ -1,16 +1,45 @@
 # Progreso
 
 ## Estado actual
-Enunciado definido (ver `README.md`): Sistema de Gestión de Clínica Veterinaria. Aún no hay código.
+Enunciado (`README.md`) y requisitos del hito final (`docs/LP3_Hito_Final.md`) guardados. Decisiones técnicas tomadas. Aún no hay código.
+
+**Entrega: 04/12/2026.**
 
 ## Siguiente paso
-Definir con el usuario el primer hito: alcance, tecnologías y entregables.
+Fase 1: escribir el análisis en `docs/informe.md` (requerimientos funcionales y no funcionales, actores, reglas de negocio).
+
+## Plan por fases
+Cada fase de código se trabaja en su rama y se integra en `main` con pull request.
+
+| Fase | Contenido | Rama | Estado |
+|---|---|---|---|
+| 1 | Análisis: RF, RNF, actores y reglas de negocio en `docs/informe.md` | `main` (docs) | Pendiente |
+| 2 | Proyecto Laravel base, conexión MySQL, login y roles | `feat/base-auth` | Pendiente |
+| 3 | Propietarios y mascotas (CRUD) | `feat/propietarios-mascotas` | Pendiente |
+| 4 | Historial clínico, tratamientos y recetas digitales | `feat/historial-clinico` | Pendiente |
+| 5 | Agenda de consultas y cirugías; el dueño solicita turnos | `feat/agenda` | Pendiente |
+| 6 | Recordatorios de vacunación y desparasitación (dentro del sistema) | `feat/recordatorios` | Pendiente |
+| 7 | Seeders, script SQL, pruebas (mínimo 12 casos) | `feat/pruebas` | Pendiente |
+| 8 | Diseño UML, evidencias e informe completo; pasar a Word; etiqueta `v1.0` | `docs/informe-final` | Pendiente |
 
 ## Decisiones
-- 2026-11-30: se adopta la rutina de sesión descrita en `CLAUDE.md` (leer y actualizar este archivo en cada sesión).
+- 2026-11-30: rutina de sesión descrita en `CLAUDE.md`.
+- 2026-11-30: tecnología **Laravel (PHP 8.3) + MySQL 8.4**, entorno local con **Laragon**; modelado de BD con MySQL Workbench.
+- 2026-11-30: tipos de usuario: **administrador/recepcionista**, **veterinario** y **dueño de mascota**.
+- 2026-11-30: los recordatorios se muestran solo dentro del sistema (enviar correos exigiría un servidor y queda fuera del alcance).
+- 2026-11-30: el análisis y diseño se rehacen desde cero (no se reutilizan los de hitos anteriores).
+- 2026-11-30: la documentación se escribe en Markdown y se convierte a Word al final.
+
+## Datos para la portada
+- Estudiante: David Cordova Alejandro
+- Curso: Lenguaje de Programación 3
+- Docente: Mg. Omar Sulca Correa
+- Código de estudiante: no tiene
+- Enlace al video: pendiente
 
 ## Bitácora
 ### 2026-11-30
 - Creados `CLAUDE.md` (rutina de inicio y cierre de sesión) y `PROGRESO.md` (este archivo).
 - Creado `README.md` con el enunciado del proyecto.
 - Transcrito el PDF del hito final a `docs/LP3_Hito_Final.md` y resumidas sus reglas en `CLAUDE.md`.
+- Definidas tecnología, tipos de usuario, alcance de recordatorios y plan por fases.

@@ -5,6 +5,10 @@ Repositorio: https://github.com/dcordovaalejandro-eng/Proyecto-de-hitos
 El enunciado completo del proyecto está en `README.md`.
 Los requisitos de entrega del hito final (curso LP3, presentación 02/12/2026) están en `docs/LP3_Hito_Final.md`.
 
+## Tecnología
+- Laravel (PHP 8.3) + MySQL 8.4, ejecutados con Laragon (`C:\laragon`). Composer y Node disponibles.
+- Usuarios: administrador/recepcionista, veterinario y dueño de mascota.
+
 ## Reglas del curso que afectan al código
 - Patrón **MVC**: acceso a datos en el modelo, lógica en el controlador, presentación en la vista.
 - Cada tipo de usuario accede solo a lo suyo; contraseñas cifradas, sin credenciales reales en el repo.
