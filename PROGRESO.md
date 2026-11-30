@@ -1,19 +1,20 @@
 # Progreso
 
 ## Estado actual
-Fases 1 a 7 terminadas e integradas en `main` (PR #1 a #6). El código está completo: 20 requerimientos funcionales implementados y 56 pruebas en verde. La fase 8 está en la rama `docs/informe-final`, con `docs/informe.md` completo en sus 5 capítulos (30 figuras), salvo los datos que solo conoce el estudiante.
+Las 8 fases están integradas en `main` (PR #1 a #7): sistema completo, 56 pruebas en verde e informe en `docs/informe.md` y `docs/informe.docx`. Solo falta el video, que el estudiante graba al final, y la etiqueta `v1.0`.
 
 **Entrega: 04/12/2026.**
 
 ## Al retomar
-- Rama de trabajo: `docs/informe-final`.
-- MySQL: abrir Laragon y pulsar *Start All*.
-- Diagramas en `docs/diagramas/` (`.puml` y `.png`, generados con el servidor público de PlantUML porque no hay Java). Capturas en `docs/capturas/` (tomadas con Edge sin ventana mediante un script de Node; si cambia la interfaz, se vuelven a tomar).
+- Rama de trabajo: `docs/enlace-video` (creada desde `main` después del PR #7).
+- MySQL: abrir Laragon y pulsar *Start All*. Para grabar el video con datos limpios: `php artisan migrate:fresh --seed` y `php artisan serve`.
 
 ## Siguiente paso
-1. Abrir `docs/informe.docx` en Word y aceptar «actualizar campos» para que se llene el índice. Revisar que las figuras y tablas se vean bien.
-2. **Pendiente del estudiante:** grabar el video (máx. 20 min, guion sugerido en `docs/LP3_Hito_Final.md`, sección 6), subirlo como «no listado» y poner el enlace en la portada (fila «Video») y, si quiere, las horas en la bitácora (sección 4.6). Se puede editar directamente en el Word o en `docs/informe.md` y regenerar el Word.
-3. Integrar el PR #7 en `main` y crear la etiqueta `v1.0` sobre `main` (`git tag v1.0 && git push origin v1.0`) cuando el Word esté final.
+1. Abrir `docs/informe.docx` en Word, aceptar «actualizar campos» (índice) y revisar figuras y tablas.
+2. **Estudiante:** grabar el video (máx. 20 min; estructura en `docs/LP3_Hito_Final.md`, sección 6), subirlo como «no listado» y comprobar que abre en una ventana de incógnito.
+3. Poner el enlace en la portada (fila «Video») de `docs/informe.md` y de `docs/informe.docx` (y, si se quiere, las horas en la bitácora, sección 4.6).
+4. Commit `docs: enlace al video`, PR de `docs/enlace-video`, integrarlo y crear la etiqueta: `git checkout main && git pull && git tag v1.0 && git push origin v1.0`.
+5. Entregar al docente: enlace al repositorio (público), el Word y el enlace al video.
 
 ## Plan por fases
 Cada fase de código se trabaja en su rama y se integra en `main` con pull request.
@@ -27,7 +28,7 @@ Cada fase de código se trabaja en su rama y se integra en `main` con pull reque
 | 5 | Agenda de consultas y cirugías; el dueño solicita turnos | `feat/agenda` | Hecha (PR #4) |
 | 6 | Recordatorios de vacunación y desparasitación (dentro del sistema) | `feat/recordatorios` | Hecha (PR #5) |
 | 7 | Seeders, script SQL, pruebas (mínimo 12 casos) | `feat/pruebas` | Hecha (PR #6) |
-| 8 | Diseño UML, evidencias e informe completo; pasar a Word; etiqueta `v1.0` | `docs/informe-final` | En curso |
+| 8 | Diseño UML, evidencias e informe completo; pasar a Word; etiqueta `v1.0` | `docs/informe-final` | Hecha (PR #7); falta el video y `v1.0` |
 
 ## Decisiones
 - 2026-11-30: rutina de sesión descrita en `CLAUDE.md`.
@@ -102,3 +103,4 @@ Contraseña de todos: `password` (solo datos de prueba).
 - Capítulos 4 y 5 del informe: matriz de trazabilidad, 26 casos de prueba, 25 capturas (Figuras 6 a 30), historial de Git, 5 errores y 5 decisiones, bitácora, instalación, lecciones aprendidas y conclusiones. 56 pruebas en verde.
 - Informe corregido: no hubo hitos 1 y 2; evolución por fases y bitácora de una semana.
 - Word generado: `docs/informe.docx` (30 figuras, 21 tablas). PR #7 abierto.
+- PR #7 integrado en `main`. El video queda para el final; la etiqueta `v1.0` se crea después de poner su enlace en el Word.
