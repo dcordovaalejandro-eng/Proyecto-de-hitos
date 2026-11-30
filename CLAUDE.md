@@ -3,6 +3,15 @@
 Repositorio: https://github.com/dcordovaalejandro-eng/Proyecto-de-hitos
 
 El enunciado completo del proyecto está en `README.md`.
+Los requisitos de entrega del hito final (curso LP3, presentación 02/12/2026) están en `docs/LP3_Hito_Final.md`.
+
+## Reglas del curso que afectan al código
+- Patrón **MVC**: acceso a datos en el modelo, lógica en el controlador, presentación en la vista.
+- Cada tipo de usuario accede solo a lo suyo; contraseñas cifradas, sin credenciales reales en el repo.
+- Script de base de datos y datos de prueba incluidos; el proyecto debe correr desde un clon nuevo.
+- Validación de entradas y mensajes claros de error y de éxito en cada funcionalidad.
+- Git: trabajar en ramas e integrarlas en `main` por pull request; commits con formato `tipo: descripción` (`feat:`, `fix:`, `docs:`); etiqueta final `v1.0` sobre `main`.
+- La documentación evaluada va en Word (`.docx`) con copia en `docs/`; el README no se evalúa.
 
 ## Trabajo entre sesiones
 
@@ -19,3 +28,6 @@ El trabajo se hace en varias sesiones que se cierran y se vuelven a abrir. Para 
 
 ## Convenciones
 - Idioma: español.
+- Commits: sin línea `Co-Authored-By` ni ninguna mención a Claude; el autor es solo el estudiante. Formato `tipo: descripción`.
+- Código bien estructurado y con comentarios simples y claros (qué hace cada clase y función principal), pensados para que el estudiante pueda explicarlo en el video.
+- Documentación: se escribe en Markdown dentro de `docs/` y al final se convierte a Word (`.docx`). No generar el Word hasta el final, para ahorrar tokens.

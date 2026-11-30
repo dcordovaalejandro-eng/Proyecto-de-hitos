@@ -13,3 +13,4 @@ Definir con el usuario el primer hito: alcance, tecnologías y entregables.
 ### 2026-11-30
 - Creados `CLAUDE.md` (rutina de inicio y cierre de sesión) y `PROGRESO.md` (este archivo).
 - Creado `README.md` con el enunciado del proyecto.
+- Transcrito el PDF del hito final a `docs/LP3_Hito_Final.md` y resumidas sus reglas en `CLAUDE.md`.
