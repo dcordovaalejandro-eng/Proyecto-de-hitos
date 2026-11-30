@@ -1,17 +1,19 @@
 # Progreso
 
 ## Estado actual
-Fases 1 a 6 terminadas: los 20 requerimientos funcionales están implementados. Las fases 1 a 5 están en `main` (PR #1 a #4). La fase 6 (recordatorios) está en la rama `feat/recordatorios` con su PR abierto, pendiente de integrar. 56 pruebas en verde y verificado en el navegador.
+Fases 1 a 7 terminadas. El código está completo: los 20 requerimientos funcionales están implementados y hay 56 pruebas automáticas en verde. Las fases 1 a 6 están en `main` (PR #1 a #5). La fase 7 (script SQL, instalación y casos de prueba) está en la rama `feat/pruebas` con su PR abierto, pendiente de integrar. Falta la fase 8: documentación final y etiqueta `v1.0`.
 
 **Entrega: 04/12/2026.**
 
 ## Siguiente paso
-1. Integrar el PR de la fase 6 en `main` y hacer `git checkout main && git pull`.
-2. **Fase 7** en la rama `feat/pruebas` (crearla desde `main`):
-   - Script SQL de la base: exportar con `mysqldump` (estructura + datos de prueba) a `database/clinica_veterinaria.sql`, para quien no use migraciones.
-   - Revisar que el proyecto corre desde un clon nuevo: `.env.example` completo, `composer install`, `php artisan key:generate`, `php artisan migrate --seed`; escribir esos pasos en el README.
-   - Documentar en `docs/` la tabla de casos de prueba (mínimo 12, ya hay 56 automáticas): ID, RF/RN, pasos, resultado esperado y obtenido.
-   - Repaso general: RNF-04 (paginación de 10 en listados), RNF-05 (vista en pantalla de 360 px), mensajes de éxito/error en cada acción.
+1. Integrar el PR de la fase 7 en `main` y hacer `git checkout main && git pull`.
+2. **Fase 8** en la rama `docs/informe-final` (crearla desde `main`). Completar `docs/informe.md` según `docs/LP3_Hito_Final.md`:
+   - Portada (datos en «Datos para la portada»), cap. 1 Introducción, cap. 2 ya hecho (agregar tabla de cambios respecto al análisis inicial, Anexo B).
+   - Cap. 3 Diseño: diagramas UML en PlantUML (casos de uso + 3 especificaciones, clases, 2 de secuencia, modelo de datos igual al script `database/clinica_veterinaria.sql`), exportados a imagen con título «Figura N.».
+   - Cap. 4 Evidencias: matriz de trazabilidad (Anexo D), casos de prueba (`docs/casos-de-prueba.md`), capturas por funcionalidad, historial de Git, 5 errores y 3 decisiones (Anexo F, ver «Decisiones» de este archivo), bitácora, instalación y usuarios (README), lecciones aprendidas.
+   - Cap. 5 Conclusiones. Convertir a Word (`docs/informe.docx`).
+   - Etiqueta `v1.0` sobre `main` al terminar.
+   - Pendiente del estudiante: grabar el video (máx. 20 min) y poner el enlace en el Word.
 
 ## Plan por fases
 Cada fase de código se trabaja en su rama y se integra en `main` con pull request.
@@ -23,8 +25,8 @@ Cada fase de código se trabaja en su rama y se integra en `main` con pull reque
 | 3 | Propietarios y mascotas (CRUD) | `feat/propietarios-mascotas` | Hecha (PR #2) |
 | 4 | Historial clínico, tratamientos y recetas digitales | `feat/historial-clinico` | Hecha (PR #3) |
 | 5 | Agenda de consultas y cirugías; el dueño solicita turnos | `feat/agenda` | Hecha (PR #4) |
-| 6 | Recordatorios de vacunación y desparasitación (dentro del sistema) | `feat/recordatorios` | Hecha (PR abierto) |
-| 7 | Seeders, script SQL, pruebas (mínimo 12 casos) | `feat/pruebas` | Pendiente |
+| 6 | Recordatorios de vacunación y desparasitación (dentro del sistema) | `feat/recordatorios` | Hecha (PR #5) |
+| 7 | Seeders, script SQL, pruebas (mínimo 12 casos) | `feat/pruebas` | Hecha (PR abierto) |
 | 8 | Diseño UML, evidencias e informe completo; pasar a Word; etiqueta `v1.0` | `docs/informe-final` | Pendiente |
 
 ## Decisiones
@@ -48,6 +50,8 @@ Cada fase de código se trabaja en su rama y se integra en `main` con pull reque
 - 2026-11-30: el veterinario ve en su agenda solo las citas confirmadas y atendidas; desde «Atender» registra la consulta y la cita pasa a «atendida» (RF-16).
 - 2026-11-30: vacunas y desparasitaciones van en una sola tabla `vacunas` con un campo `tipo`. Se registran desde la consulta. Para RN-09, «dosis posterior del mismo tipo» se interpreta como mismo tipo y mismo producto (una antirrábica no reemplaza a una triple felina).
 - 2026-11-30: la regla de recordatorios está en el modelo `Vacuna` (scope `recordatorios`) y la usan el panel del dueño, la lista del administrador y el historial.
+- 2026-11-30: el script `database/clinica_veterinaria.sql` se genera con `mysqldump` después de `migrate:fresh --seed`; trae fechas fijas, por eso el README recomienda las migraciones y deja el script como alternativa. Si cambian las tablas o el seeder, hay que volver a generarlo.
+- 2026-11-30: las tablas van dentro de `.table-responsive` para cumplir RNF-05 (pantallas de 360 px).
 
 ## Datos para la portada
 - Estudiante: David Cordova Alejandro
@@ -68,6 +72,7 @@ Contraseña de todos: `password` (solo datos de prueba).
    - Si Laragon está abierto pero MySQL no responde (en el administrador de tareas no hay `mysqld.exe`), pulsar *Stop* y luego *Start All*. Si Laragon no está abierto, MySQL también se puede iniciar con `C:/laragon/bin/mysql/mysql-8.4.3-winx64/bin/mysqld.exe --datadir=C:/laragon/data/mysql-8.4`.
    - `gh` (GitHub CLI) ya está autenticado: los PR se crean con `gh pr create`.
 2. `php artisan migrate:fresh --seed` (crea las tablas y los datos de prueba en `clinica_veterinaria`).
+   - Alternativa sin Laravel: `mysql -u root < database/clinica_veterinaria.sql`.
 3. `php artisan serve` y abrir http://localhost:8000
 4. Pruebas: `php artisan test`
 
@@ -87,3 +92,5 @@ Contraseña de todos: `password` (solo datos de prueba).
 - Fase 5: tabla `citas` (y `cita_id` en consultas). Agenda del administrador con filtros, confirmar/rechazar/cancelar; el dueño solicita turnos y cancela según RN-06; agenda diaria del veterinario con «Atender». Reglas RN-03 a RN-06 en el modelo `Cita`. 49 pruebas en verde (13 nuevas); probado en navegador (cruce de horario, confirmación, cita atendida).
 - PR #4 integrado en `main`.
 - Fase 6: tabla `vacunas`. El veterinario registra vacunas y desparasitaciones desde la consulta; el historial muestra su estado (próximo, vencido, al día). Recordatorios en el panel del dueño (RF-18) y lista con filtros para el administrador (RF-19). 56 pruebas en verde (7 nuevas); probado en navegador.
+- PR #5 integrado en `main`.
+- Fase 7: script SQL `database/clinica_veterinaria.sql` (probado importándolo en una base temporal); instalación probada desde un clon nuevo de GitHub (`composer install`, `key:generate`, `migrate --seed`, 56 pruebas y servidor respondiendo); sección de instalación y usuarios en el README; tablas desplazables en pantallas de 360 px; `docs/casos-de-prueba.md` con 26 casos.
